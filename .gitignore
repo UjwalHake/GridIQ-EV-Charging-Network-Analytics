@@ -1,0 +1,5 @@
+# Local development
+.vscode/
+
+# Raw/intermediate source data
+02_Data/Raw/
