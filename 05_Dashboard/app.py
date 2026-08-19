@@ -366,7 +366,7 @@ st.markdown(
             <div>
                 <div class="brand-name">GRIDiQ Intelligence</div>
                 <div class="brand-sub">
-                    EV Charging Infrastructure Spatial Optimization & Screening Model &nbsp;•&nbsp; Pune + PCMC Region
+                    Interactive EV Charging Network Decision Dashboard &nbsp;•&nbsp; Spatial Screening Model (Pune + PCMC)
                 </div>
             </div>
         </div>
@@ -384,10 +384,11 @@ st.markdown(
 st.markdown(
     """
     <div class="credibility-box">
-        ℹ️ <strong>GridIQ Credibility Disclaimer:</strong> GridIQ is a geospatial screening model designed to identify where 
+        ℹ️ <strong>GridIQ Credibility & Data Distinction Notice:</strong> GridIQ is an interactive spatial screening model designed to identify where 
         <em>detailed site investigation</em> should begin. The Opportunity Score is a relative prioritization metric (Commercial 40%, 
-        Accessibility 35%, Supply Gap 25%) — it is <u>not</u> a prediction of charging demand, telemetry, ROI, or grid capacity. 
-        Detailed engineering, real estate, and electrical grid validation are required before site deployment.
+        Accessibility 35%, Supply Gap 25%) — it is <u>not</u> live telemetry or a prediction of actual charging demand. 
+        Study area contains <strong>18 unique operational DC stations</strong> (19 raw charger records), of which <strong>14 are spatially assigned</strong> 
+        to model units in the spatial analysis join.
     </div>
     """,
     unsafe_allow_html=True,
@@ -498,7 +499,7 @@ with tab_overview:
             <div class="kpi-box border-emerald">
                 <div class="kpi-title">EV Demand Context</div>
                 <div class="kpi-num">{ev_regs:,}</div>
-                <div class="kpi-subtext">Pure EV Registrations (RTO Level)</div>
+                <div class="kpi-subtext">Pure EV Registrations (RTO Level Context)</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -508,9 +509,9 @@ with tab_overview:
         st.markdown(
             f"""
             <div class="kpi-box border-sky">
-                <div class="kpi-title">Assigned Fast DC Stations</div>
-                <div class="kpi-num">14</div>
-                <div class="kpi-subtext">Mapped DC charging locations</div>
+                <div class="kpi-title">Operational DC Stations</div>
+                <div class="kpi-num">18 Stations</div>
+                <div class="kpi-subtext">14 spatially assigned to model units</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -522,7 +523,7 @@ with tab_overview:
             <div class="kpi-box border-amber">
                 <div class="kpi-title">Commercial POIs Evaluated</div>
                 <div class="kpi-num">{total_pois:,}</div>
-                <div class="kpi-subtext">Restaurants, Offices, Hotels, Malls</div>
+                <div class="kpi-subtext">1,015 Restaurants • 590 Offices • 172 Hotels • 69 Malls</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -604,7 +605,7 @@ with tab_overview:
             """
             <div class="card-panel">
                 <div class="card-title">Top 6 Expansion Screening Rankings</div>
-                <div class="card-subtitle">Ground-truth opportunity scores across Pune & PCMC</div>
+                <div class="card-subtitle">Model-derived opportunity scores across Pune & PCMC</div>
             """,
             unsafe_allow_html=True,
         )
@@ -716,6 +717,20 @@ with tab_map:
             active_pois = pois_df
     else:
         active_pois = pois_df
+
+    # Map Encoding Legend Box
+    st.markdown(
+        """
+        <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 12px; color: #CBD5E1; display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
+            <span><strong>🗺️ Map Legend Encoding:</strong></span>
+            <span>🔵 <strong>Circle Size:</strong> Model-Derived Opportunity Score (0–100)</span>
+            <span>🎨 <strong>Color Gradient:</strong> Opportunity Score Intensity (Sky Blue ➔ Cyan)</span>
+            <span>🟢 <strong>Green Marker (⚡):</strong> Fast DC Charging Stations</span>
+            <span>🟡 <strong>Amber Marker (📍):</strong> Commercial POIs</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     if map_engine == "Pydeck 3D/2D GL Map":
         layers = []
@@ -889,7 +904,7 @@ with tab_rankings:
             """
             <div class="card-panel">
                 <div class="card-title">Spatial Unit Opportunity Rankings</div>
-                <div class="card-subtitle">Composite scores combining Commercial (40%), Accessibility (35%), and Supply Gap (25%)</div>
+                <div class="card-subtitle">Model-derived scores combining Commercial (40%), Accessibility (35%), and Supply Gap (25%)</div>
             """,
             unsafe_allow_html=True,
         )
@@ -988,20 +1003,44 @@ with tab_sensitivity:
         <div class="card-panel">
             <div class="card-title">Multi-Criteria Sensitivity & Robustness Simulator</div>
             <div class="card-subtitle">
-                Test alternative model assumptions (7 weighting scenarios evaluated). Robust targets remain stable in Top 10 regardless of weight adjustments.
+                Test alternative model assumptions (7 weighting scenarios evaluated). Select a preset or adjust sliders to demonstrate live score & ranking shifts.
             </div>
         """,
         unsafe_allow_html=True,
     )
 
+    # Preset Buttons Row
+    st.markdown("##### Quick Weighting Scenario Presets")
+    p1, p2, p3, p4 = st.columns(4)
+    
+    if "w_c" not in st.session_state:
+        st.session_state.w_c = 0.30
+        st.session_state.w_a = 0.45
+        st.session_state.w_g = 0.25
+
+    with p1:
+        if st.button("Baseline Model (40/35/25)"):
+            st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.40, 0.35, 0.25
+    with p2:
+        if st.button("Accessibility Focus (30/45/25)"):
+            st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.30, 0.45, 0.25
+    with p3:
+        if st.button("Commercial Focus (55/25/20)"):
+            st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.55, 0.25, 0.20
+    with p4:
+        if st.button("Supply Gap Focus (20/20/60)"):
+            st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.20, 0.20, 0.60
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
     s_col1, s_col2, s_col3 = st.columns(3)
 
     with s_col1:
-        w_comm = st.slider("Commercial Activity Weight (w1)", 0.0, 1.0, 0.40, 0.05)
+        w_comm = st.slider("Commercial Activity Weight (w1)", 0.0, 1.0, float(st.session_state.w_c), 0.05)
     with s_col2:
-        w_access = st.slider("Road Accessibility Weight (w2)", 0.0, 1.0, 0.35, 0.05)
+        w_access = st.slider("Road Accessibility Weight (w2)", 0.0, 1.0, float(st.session_state.w_a), 0.05)
     with s_col3:
-        w_gap = st.slider("Supply Deficit Weight (w3)", 0.0, 1.0, 0.25, 0.05)
+        w_gap = st.slider("Supply Deficit Weight (w3)", 0.0, 1.0, float(st.session_state.w_g), 0.05)
 
     total_w = w_comm + w_access + w_gap
     if total_w == 0:
@@ -1012,7 +1051,7 @@ with tab_sensitivity:
     w2_norm = w_access / total_w
     w3_norm = w_gap / total_w
 
-    st.caption(f"Normalized Model Weights: **Commercial ({w1_norm:.0%})** • **Accessibility ({w2_norm:.0%})** • **Supply Gap ({w3_norm:.0%})**")
+    st.caption(f"Normalized Active Model Weights: **Commercial ({w1_norm:.0%})** • **Accessibility ({w2_norm:.0%})** • **Supply Gap ({w3_norm:.0%})**")
 
     # Dynamic Score Recalculation
     sim_df = opp_df.copy()
