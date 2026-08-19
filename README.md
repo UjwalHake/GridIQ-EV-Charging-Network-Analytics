@@ -292,7 +292,9 @@ Hotel Count × 0.20
 +
 Restaurant Count × 0.20
 
-6. Road Accessibility Score
+---
+
+## 6. Road Accessibility Score
 
 Major roads are assigned weights according to road hierarchy:
 Road Type	Weight
@@ -309,9 +311,11 @@ Sum of weighted road contributions
 The resulting accessibility value is min-max normalized to a 0–100 scale.
 This represents a road-accessibility proxy, not actual traffic volume, travel time or vehicle flow.
 
-7. Existing Supply & Supply Gap
+---
 
-Existing DC charging stations are counted by spatial unit using unique station IDs.
+## 7. Existing Supply & Supply Gap
+
+Existing DC charging stations are counted by spatial unit using unique station_id values.
 The station count is min-max normalized:
 Normalized Supply Score
 =
@@ -327,7 +331,9 @@ Therefore:
 Fewer existing stations → higher supply-gap score
 More existing stations → lower supply-gap score
 
-8. Normalize the Model Components
+---
+
+## 8. Normalize the Model Components
 
 Commercial activity, accessibility and supply gap are placed on the same 0–100 scale using min-max normalization.
 The general normalization method is:
@@ -339,7 +345,9 @@ Normalized Score
 × 100
 This allows the three components to be combined without one variable dominating solely because of its original numerical scale.
 
-9. Calculate the Opportunity Score
+---
+
+## 9. Calculate the Opportunity Score
 
 The final GridIQ opportunity score combines three spatially differentiated components:
 Component	Final Weight
@@ -354,14 +362,20 @@ Commercial Score × 0.40
 Accessibility Score × 0.35
 +
 Supply Gap Score × 0.25
-The resulting score ranges from 0 to 100 and represents relative opportunity across the study units.
+The resulting score represents relative opportunity across the study units.
 A higher score means an area deserves greater consideration for further investigation.
 It does not represent predicted charging demand, revenue, ROI or guaranteed site feasibility.
-10. Rank the Spatial Units
+
+---
+
+## 10. Rank the Spatial Units
+
 The 81 spatial units are ranked from highest to lowest according to their opportunity score.
 This produces the complete analytical ranking used for subsequent sensitivity analysis and business prioritization.
 
-11. Sensitivity Analysis
+---
+
+## 11. Sensitivity Analysis
 
 A weighted scoring model can be sensitive to assumptions about the relative importance of its components.
 GridIQ therefore tests 7 alternative weighting scenarios.
@@ -375,7 +389,9 @@ Worst rank
 Top-10 appearances
 Top-10 stability percentage
 
-12. Identify Robust Opportunities
+---
+
+## 12. Identify Robust Opportunities
 
 Sensitivity results are used to distinguish between:
 Robust opportunities
@@ -390,7 +406,9 @@ PUNE_07 — Nagar Road	7/7
 PUNE_03 — Kothrud Karveroad	7/7
 This provides additional confidence that the leading recommendations are not dependent on a single weighting configuration.
 
-13. Translate Analysis into Business Recommendations
+---
+
+## 13. Translate Analysis into Business Recommendations
 
 The final analytical results are converted into business-priority categories.
 Primary Site Investigation
@@ -402,8 +420,9 @@ Strong underlying activity but meaningful existing charging supply requires util
 PCMC Relative Priority
 The highest-ranked PCMC candidate within the current model, even if it does not qualify as a robust overall top-10 opportunity.
 
+---
 
-14. Final Decision Framework
+## 14. Final Decision Framework
 
 GridIQ represents the screening stage of a larger infrastructure-planning process.
 Opportunity Score
@@ -424,9 +443,7 @@ Financial Feasibility
         ↓
 Final Site Selection
 
-
+---
 
 Therefore:
 GridIQ identifies where investigation should begin; it does not replace site-level engineering, operational or financial feasibility analysis.
-
-```
