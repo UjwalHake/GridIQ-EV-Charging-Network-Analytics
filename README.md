@@ -164,8 +164,6 @@ EV registrations are used as contextual evidence rather than a direct spatial de
 
 # Analytical Methodology
 
-# Analytical Methodology
-
 GridIQ follows a reproducible geospatial analytics workflow that converts multiple datasets into a transparent spatial opportunity score and business-priority recommendations.
 
 ## 1. Define the Business Decision
