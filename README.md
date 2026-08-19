@@ -291,58 +291,83 @@ Mall Count × 0.30
 Hotel Count × 0.20
 +
 Restaurant Count × 0.20
+```
 
 ---
 
 ## 6. Road Accessibility Score
 
 Major roads are assigned weights according to road hierarchy:
-Road Type	Weight
-Motorway	1.00
-Trunk	1.00
-Primary	0.85
-Secondary	0.70
-Tertiary	0.50
+
+| Road Type | Weight |
+| --- | ---: |
+| Motorway | 1.00 |
+| Trunk | 1.00 |
+| Primary | 0.85 |
+| Secondary | 0.70 |
+| Tertiary | 0.50 |
+
 For each road segment, its midpoint is used to assign the segment to a spatial unit.
+
 The weighted road contributions are then summed within each spatial unit:
+
+```text
 Accessibility Raw
 =
 Sum of weighted road contributions
+```
+
 The resulting accessibility value is min-max normalized to a 0–100 scale.
+
 This represents a road-accessibility proxy, not actual traffic volume, travel time or vehicle flow.
 
 ---
 
 ## 7. Existing Supply & Supply Gap
 
-Existing DC charging stations are counted by spatial unit using unique station_id values.
+Existing DC charging stations are counted by spatial unit using unique `station_id` values.
+
 The station count is min-max normalized:
+
+```text
 Normalized Supply Score
 =
 (Station Count − Minimum Station Count)
 /
 (Maximum Station Count − Minimum Station Count)
 × 100
+```
+
 Because higher existing supply reduces the need for additional capacity, the score is inverted:
+
+```text
 Supply Gap Score
 =
 100 − Normalized Supply Score
+```
+
 Therefore:
-Fewer existing stations → higher supply-gap score
-More existing stations → lower supply-gap score
+
+- Fewer existing stations → higher supply-gap score
+- More existing stations → lower supply-gap score
 
 ---
 
 ## 8. Normalize the Model Components
 
 Commercial activity, accessibility and supply gap are placed on the same 0–100 scale using min-max normalization.
+
 The general normalization method is:
+
+```text
 Normalized Score
 =
 (Value − Minimum)
 /
 (Maximum − Minimum)
 × 100
+```
+
 This allows the three components to be combined without one variable dominating solely because of its original numerical scale.
 
 ---
@@ -350,11 +375,16 @@ This allows the three components to be combined without one variable dominating 
 ## 9. Calculate the Opportunity Score
 
 The final GridIQ opportunity score combines three spatially differentiated components:
-Component	Final Weight
-Commercial Activity	40%
-Road Accessibility	35%
-Supply Gap	25%
+
+| Component | Final Weight |
+| --- | ---: |
+| Commercial Activity | 40% |
+| Road Accessibility | 35% |
+| Supply Gap | 25% |
+
 The final formula is:
+
+```text
 Opportunity Score
 =
 Commercial Score × 0.40
@@ -362,8 +392,12 @@ Commercial Score × 0.40
 Accessibility Score × 0.35
 +
 Supply Gap Score × 0.25
+```
+
 The resulting score represents relative opportunity across the study units.
+
 A higher score means an area deserves greater consideration for further investigation.
+
 It does not represent predicted charging demand, revenue, ROI or guaranteed site feasibility.
 
 ---
@@ -371,6 +405,7 @@ It does not represent predicted charging demand, revenue, ROI or guaranteed site
 ## 10. Rank the Spatial Units
 
 The 81 spatial units are ranked from highest to lowest according to their opportunity score.
+
 This produces the complete analytical ranking used for subsequent sensitivity analysis and business prioritization.
 
 ---
@@ -378,32 +413,40 @@ This produces the complete analytical ranking used for subsequent sensitivity an
 ## 11. Sensitivity Analysis
 
 A weighted scoring model can be sensitive to assumptions about the relative importance of its components.
+
 GridIQ therefore tests 7 alternative weighting scenarios.
+
 The purpose is to answer:
-Do the leading opportunities remain strong when the relative importance of the model components changes?
+
+> Do the leading opportunities remain strong when the relative importance of the model components changes?
+
 For each scenario, GridIQ evaluates:
-Scenario rank
-Average rank
-Best rank
-Worst rank
-Top-10 appearances
-Top-10 stability percentage
+
+- Scenario rank
+- Average rank
+- Best rank
+- Worst rank
+- Top-10 appearances
+- Top-10 stability percentage
 
 ---
 
 ## 12. Identify Robust Opportunities
 
 Sensitivity results are used to distinguish between:
-Robust opportunities
-Areas that remain highly ranked across the tested scenarios.
-Sensitive opportunities
-Areas whose rankings change substantially when model assumptions change.
+
+- **Robust opportunities**: Areas that remain highly ranked across the tested scenarios.
+- **Sensitive opportunities**: Areas whose rankings change substantially when model assumptions change.
+
 Examples of highly stable candidates include:
-Spatial Unit	Top-10 Stability
-PUNE_02 — Ghole Road	7/7
-PUNE_05 — Dhole Patil Road	7/7
-PUNE_07 — Nagar Road	7/7
-PUNE_03 — Kothrud Karveroad	7/7
+
+| Spatial Unit | Top-10 Stability |
+| --- | ---: |
+| PUNE_02 — Ghole Road | 7/7 |
+| PUNE_05 — Dhole Patil Road | 7/7 |
+| PUNE_07 — Nagar Road | 7/7 |
+| PUNE_03 — Kothrud Karveroad | 7/7 |
+
 This provides additional confidence that the leading recommendations are not dependent on a single weighting configuration.
 
 ---
@@ -411,20 +454,19 @@ This provides additional confidence that the leading recommendations are not dep
 ## 13. Translate Analysis into Business Recommendations
 
 The final analytical results are converted into business-priority categories.
-Primary Site Investigation
-High opportunity score combined with strong supporting signals and robust ranking.
-Secondary Expansion Candidate
-Promising opportunity that warrants further investigation.
-Existing High-Activity Zone
-Strong underlying activity but meaningful existing charging supply requires utilization assessment before additional capacity is considered.
-PCMC Relative Priority
-The highest-ranked PCMC candidate within the current model, even if it does not qualify as a robust overall top-10 opportunity.
+
+- **Primary Site Investigation**: High opportunity score combined with strong supporting signals and robust ranking.
+- **Secondary Expansion Candidate**: Promising opportunity that warrants further investigation.
+- **Existing High-Activity Zone**: Strong underlying activity but meaningful existing charging supply requires utilization assessment before additional capacity is considered.
+- **PCMC Relative Priority**: The highest-ranked PCMC candidate within the current model, even if it does not qualify as a robust overall top-10 opportunity.
 
 ---
 
 ## 14. Final Decision Framework
 
 GridIQ represents the screening stage of a larger infrastructure-planning process.
+
+```text
 Opportunity Score
         ↓
 Priority Area
@@ -442,8 +484,10 @@ Utilization & Competition Analysis
 Financial Feasibility
         ↓
 Final Site Selection
+```
 
 ---
 
 Therefore:
+
 GridIQ identifies where investigation should begin; it does not replace site-level engineering, operational or financial feasibility analysis.
