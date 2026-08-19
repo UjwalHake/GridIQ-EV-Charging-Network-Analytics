@@ -299,7 +299,7 @@ def load_and_enrich_data():
     chargers = pd.read_csv(DATA_DIR / "chargers_clean.csv")
     pois = pd.read_csv(DATA_DIR / "pois_clean.csv")
 
-    pune_geo = gpd.read_file(GEO_DIR / "Raw" / "Boundaries" / "pune-admin-wards_2017.geojson")
+    pune_geo = gpd.read_file(GEO_DIR / "Processed" / "PCMC_Wards_Corrected.geojson")
     pcmc_geo = gpd.read_file(GEO_DIR / "Processed" / "PCMC_Wards_Corrected.geojson")
 
     name_map = dict(zip(recs["spatial_unit_id"], recs["zone_name"]))
