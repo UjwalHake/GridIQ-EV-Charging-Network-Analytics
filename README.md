@@ -2,6 +2,26 @@
 
 > A geospatial data analytics and decision-support system for identifying priority areas for EV DC fast-charging expansion across Pune and PCMC.
 
+## 🚀 Live Dashboard
+
+**[Open the Interactive GridIQ Dashboard](https://gridiq-ev-charging.streamlit.app/)**
+
+GridIQ is a geospatial decision-support system for identifying and prioritizing areas for EV DC fast-charging expansion across Pune and PCMC.
+
+### Key Result
+
+**81 spatial units analyzed → 1,846 commercial POIs → 6,531 major-road records → 18 unique operational DC stations → 7 sensitivity scenarios**
+
+The model combines:
+
+- Commercial Activity — 40%
+- Road Accessibility — 35%
+- Existing Supply Gap — 25%
+
+The resulting opportunity score identifies **where detailed site investigation should begin**, rather than automatically determining where a charger should be built.
+
+---
+
 ## Overview
 
 GridIQ addresses a practical infrastructure planning question:
@@ -17,9 +37,7 @@ The project combines:
 
 to create a transparent opportunity score for **81 spatial units across Pune and PCMC**.
 
-GridIQ is designed as a **decision-support system**, not a direct prediction or automatic site-selection model.
-
-The output identifies areas where detailed site investigation should begin.
+The output is not intended to predict exact charging demand or automatically approve a charging station. Instead, GridIQ produces a **prioritized shortlist for detailed site investigation**.
 
 ---
 
@@ -27,7 +45,7 @@ The output identifies areas where detailed site investigation should begin.
 
 EV adoption creates a growing need for accessible and strategically located charging infrastructure.
 
-However, deciding where to expand a charging network requires multiple signals:
+However, deciding where to expand a charging network involves multiple factors:
 
 - Where is commercial activity concentrated?
 - Which areas have strong road accessibility?
@@ -40,32 +58,32 @@ GridIQ brings these signals together into a structured analytical framework.
 
 ## Objective
 
-The primary objective is:
+The primary objective was to:
 
 > **Identify and rank spatial areas where additional EV DC charging infrastructure should be investigated first.**
 
-The project also aims to:
+Secondary objectives:
 
 1. Build a reproducible spatial-analysis pipeline.
 2. Combine multiple public datasets into a common spatial framework.
 3. Create a transparent opportunity-scoring model.
-4. Test ranking stability under alternative model assumptions.
+4. Test whether priority rankings are robust to changes in model weights.
 5. Translate analytical results into business recommendations.
-6. Present the results through an interactive dashboard.
+6. Present the results through an interactive decision-support dashboard.
 
 ---
 
 # Study Area
 
-The analysis covers Pune and PCMC.
+The analysis covers the Pune metropolitan region represented through:
 
-| Area | Spatial Units |
-|---|---:|
-| Pune | 15 |
-| PCMC | 66 |
-| **Total** | **81** |
+| Area      | Spatial Units |
+| --------- | ------------: |
+| Pune      |            15 |
+| PCMC      |            66 |
+| **Total** |        **81** |
 
-Spatial data was standardized using:
+All spatial data was standardized to:
 
 **EPSG:4326**
 
@@ -73,23 +91,23 @@ Spatial data was standardized using:
 
 # Data
 
-## Commercial POIs
+## 1. Commercial POIs
 
 Commercial activity was represented using OpenStreetMap points of interest.
 
-| Category | Records |
-|---|---:|
-| Restaurants | 1,015 |
-| Offices | 590 |
-| Hotels | 172 |
-| Malls | 69 |
-| **Total** | **1,846** |
+| Category    |   Records |
+| ----------- | --------: |
+| Restaurants |     1,015 |
+| Offices     |       590 |
+| Hotels      |       172 |
+| Malls       |        69 |
+| **Total**   | **1,846** |
 
 These categories were used as proxies for areas that can generate trip activity and potential charging demand.
 
 ---
 
-## Major Roads
+## 2. Major Roads
 
 A total of:
 
@@ -109,23 +127,30 @@ Road accessibility was used as a proxy for how easily a charging location could 
 
 ---
 
-## Existing DC Charging Infrastructure
+## 3. Existing DC Charging Infrastructure
 
 The final model contains:
 
-**14 spatially assigned DC charging stations.**
+The cleaned charging dataset contains 18 unique operational DC charging stations. Of these, 14 were spatially assigned to the 81 study units and incorporated into the opportunity scoring model.
 
 Existing supply is incorporated into the opportunity model so that highly active areas with existing charging infrastructure are not automatically treated as expansion priorities.
 
 ---
 
-## EV Registration Context
+## 4. EV Registration Context
 
-The project uses:
+### EV Registration Context
 
-**6,829 EV registrations**
+EV registration data is retained as broader demand context.
 
-as broader demand context.
+The available values are aggregated at the RTO level:
+
+- MH12 — Pune: 4,512
+- MH14 — PCMC: 2,317
+
+Because these values are not available at the individual spatial-unit level, they are **not included as a weighted component of the final opportunity score**.
+
+This prevents the same Pune/PCMC-level demand value from being incorrectly treated as differentiated ward-level demand.
 
 ### Important limitation
 
@@ -139,246 +164,271 @@ EV registrations are used as contextual evidence rather than a direct spatial de
 
 # Analytical Methodology
 
-The project follows this pipeline:
+# Analytical Methodology
+
+GridIQ follows a reproducible geospatial analytics workflow that converts multiple datasets into a transparent spatial opportunity score and business-priority recommendations.
+
+## 1. Define the Business Decision
+
+The analysis begins with the decision question:
+
+> **Where should an EV charging network investigate its next DC fast-charging expansion opportunities across Pune and PCMC?**
+
+The objective is not to predict exact charging demand or automatically select construction sites.
+
+Instead, GridIQ identifies **priority areas for further site-level investigation**.
+
+---
+
+## 2. Establish the Spatial Framework
+
+The study area is divided into **81 administrative spatial units**:
+
+| Area      | Spatial Units |
+| --------- | ------------: |
+| Pune      |            15 |
+| PCMC      |            66 |
+| **Total** |        **81** |
+
+All datasets are standardized to a common spatial reference system before analysis.
+
+This allows commercial activity, road accessibility and existing charging infrastructure to be compared at the same geographic level.
+
+---
+
+## 3. Prepare the Data
+
+GridIQ integrates multiple datasets representing different aspects of charging-site opportunity.
+
+### Commercial Activity
+
+**1,846 commercial POIs** were processed across:
+
+- Restaurants
+- Offices
+- Hotels
+- Malls
+
+These categories are used as a proxy for commercial activity and potential trip-generating locations.
+
+### Road Accessibility
+
+**6,531 major-road records** were processed across:
+
+- Motorway
+- Trunk
+- Primary
+- Secondary
+- Tertiary
+
+These are used as a proxy for relative road accessibility.
+
+### Existing Charging Infrastructure
+
+The cleaned charging dataset contains:
+
+- **19 charging records**
+- **18 unique operational DC stations**
+- **14 stations spatially assigned to study units**
+
+The opportunity model counts unique charging stations rather than individual connector records.
+
+### EV Registration Context
+
+EV registration data is retained as broader demand context.
+
+The available values are aggregated at the RTO level:
+
+| RTO         | EV registrations |
+| ----------- | ---------------: |
+| MH12 — Pune |            4,512 |
+| MH14 — PCMC |            2,317 |
+
+Because these values are not available at the individual spatial-unit level, they are **not included as a weighted component of the final opportunity score**.
+
+This prevents a Pune/PCMC-level demand value from being incorrectly treated as differentiated ward-level demand.
+
+---
+
+## 4. Data Quality & Spatial Validation
+
+Before scoring, the datasets undergo validation to reduce spatial and data-quality errors.
+
+Key checks include:
+
+- Coordinate reference system consistency
+- Geometry validity
+- Duplicate records
+- Spatial-unit coverage
+- POI-to-ward assignment
+- Charging-station spatial assignment
+- Boundary and outside-area diagnostics
+
+POIs are spatially joined to the study units and duplicate POIs are removed using their OpenStreetMap type and ID.
+
+Charging infrastructure is assigned spatially and counted using unique `station_id` values.
+
+---
+
+## 5. Commercial Activity Score
+
+Commercial activity is constructed from four POI categories.
+
+| Category    | Internal Weight |
+| ----------- | --------------: |
+| Offices     |             30% |
+| Malls       |             30% |
+| Hotels      |             20% |
+| Restaurants |             20% |
+
+The weighted commercial activity value is calculated for each spatial unit:
 
 ```text
-Business Problem
-       ↓
-Data Collection
-       ↓
-Data Cleaning
-       ↓
-Spatial Validation
-       ↓
-Spatial Join
-       ↓
-Commercial Activity
-       ↓
-Road Accessibility
-       ↓
-Existing DC Supply
-       ↓
-Opportunity Score
-       ↓
-Sensitivity Analysis
-       ↓
-Priority Zones
-       ↓
-Business Recommendations
-       ↓
-Interactive Dashboard
+Commercial Raw
+=
+Office Count × 0.30
++
+Mall Count × 0.30
++
+Hotel Count × 0.20
++
+Restaurant Count × 0.20
 
-Opportunity Scoring Model
-GridIQ uses a transparent weighted screening model.
-Component	Weight
+6. Road Accessibility Score
+
+Major roads are assigned weights according to road hierarchy:
+Road Type	Weight
+Motorway	1.00
+Trunk	1.00
+Primary	0.85
+Secondary	0.70
+Tertiary	0.50
+For each road segment, its midpoint is used to assign the segment to a spatial unit.
+The weighted road contributions are then summed within each spatial unit:
+Accessibility Raw
+=
+Sum of weighted road contributions
+The resulting accessibility value is min-max normalized to a 0–100 scale.
+This represents a road-accessibility proxy, not actual traffic volume, travel time or vehicle flow.
+
+7. Existing Supply & Supply Gap
+
+Existing DC charging stations are counted by spatial unit using unique station IDs.
+The station count is min-max normalized:
+Normalized Supply Score
+=
+(Station Count − Minimum Station Count)
+/
+(Maximum Station Count − Minimum Station Count)
+× 100
+Because higher existing supply reduces the need for additional capacity, the score is inverted:
+Supply Gap Score
+=
+100 − Normalized Supply Score
+Therefore:
+Fewer existing stations → higher supply-gap score
+More existing stations → lower supply-gap score
+
+8. Normalize the Model Components
+
+Commercial activity, accessibility and supply gap are placed on the same 0–100 scale using min-max normalization.
+The general normalization method is:
+Normalized Score
+=
+(Value − Minimum)
+/
+(Maximum − Minimum)
+× 100
+This allows the three components to be combined without one variable dominating solely because of its original numerical scale.
+
+9. Calculate the Opportunity Score
+
+The final GridIQ opportunity score combines three spatially differentiated components:
+Component	Final Weight
 Commercial Activity	40%
 Road Accessibility	35%
-Existing Supply / Supply Gap	25%
-Conceptually:
+Supply Gap	25%
+The final formula is:
 Opportunity Score
 =
-Commercial Activity × 40%
+Commercial Score × 0.40
 +
-Accessibility × 35%
+Accessibility Score × 0.35
 +
-Supply Gap × 25%
-The components are normalized before combining them.
-Interpretation
-A higher score indicates:
-Higher relative priority for further investigation.
-It does not mean:
-"A charging station should definitely be built here."
-Spatial Validation
-Spatial data was validated before scoring.
-Checks included:
-Coordinate reference system consistency
-Polygon geometry validity
-POI boundary assignment
-Spatial-unit coverage
-Duplicate/multiple spatial assignments
-Boundary overlap diagnostics
-The final study framework contains:
-81 spatial units
-with the POI and road datasets integrated into the analytical workflow.
-Sensitivity Analysis
-A recommendation should not depend entirely on one arbitrary set of model weights.
-GridIQ tested:
-7 alternative weighting scenarios.
-The purpose was to determine whether important zones remained strong when the relative importance of model components changed.
-Result
-Several leading Pune candidates remained in the top 10 across all tested scenarios.
-Examples:
-PUNE_02 — 7/7 top-10
-PUNE_05 — 7/7 top-10
-PUNE_07 — 7/7 top-10
-PUNE_03 — 7/7 top-10
-This provides evidence that the strongest recommendations are stable under the tested weighting assumptions.
-Key Findings
-1. Ghole Road — PUNE_02
-Opportunity Score: 80.52
-Rank: #1
-Existing DC stations: 0
-Commercial activity: 37.4
-Accessibility: 333.90
-Top-10 stability: 7/7
-Recommendation
-Primary site investigation
-Ghole Road is the strongest current opportunity because it combines meaningful commercial activity and strong accessibility with no spatially assigned DC station.
-2. Dhole Patil Road — PUNE_05
-Opportunity Score: 76.39
-Rank: #2
-Existing DC stations: 0
-Commercial activity: 38.7
-Accessibility: 287.65
-Top-10 stability: 7/7
-Recommendation
-Primary site investigation
-Dhole Patil Road provides another strong combination of commercial activity, accessibility and limited existing spatially assigned DC supply.
-3. Aundh — PUNE_01
-Opportunity Score: 68.72
-Rank: #3
-Existing DC stations: 4
-Commercial activity: 72.9
-Accessibility: 273.95
-Top-10 stability: 7/7
-Recommendation
-Assess existing utilization before additional capacity.
-Aundh has very strong commercial activity and accessibility, but four spatially assigned DC stations already exist.
-This demonstrates an important principle:
-High activity does not automatically mean new infrastructure is required.
-Existing capacity and utilization must also be considered.
-4. Nagar Road — PUNE_07
-Opportunity Score: 58.71
-Recommendation
-Secondary expansion candidate
-5. Kothrud–Karve Road — PUNE_03
-Opportunity Score: 54.56
-Recommendation
-Secondary expansion candidate
-6. PCMC Zone 54 — PCMC_54
-Opportunity Score: 35.34
-Identified as the highest-ranked PCMC candidate in the current model.
-However, its overall ranking is not robust enough to classify it as a top-10 opportunity across the complete study area.
-Recommendation
-PCMC relative priority
-Priority Summary
-Priority	Zone	Score	Recommendation
-1	Ghole Road	80.52	Primary investigation
-2	Dhole Patil Road	76.39	Primary investigation
-3	Aundh	68.72	Assess utilization
-4	Nagar Road	58.71	Secondary candidate
-5	Kothrud–Karve Road	54.56	Secondary candidate
-PCMC	Zone 54	35.34	PCMC relative priority
-Business Interpretation
-The analysis suggests that the strongest expansion opportunities are not simply the locations with the highest number of businesses.
-A stronger candidate combines:
-Commercial activity
-Road accessibility
-Limited existing DC supply
-Stability under reasonable changes to model assumptions
-This changes the question from:
-"Where are there many businesses?"
-to:
-"Where do multiple signals suggest that further charging-site investigation is justified?"
-Dashboard
-GridIQ includes an interactive Streamlit dashboard designed as a decision-support interface.
-The dashboard allows users to:
-Review the overall opportunity landscape
-Explore priority zones
-Compare opportunity scores
-Inspect commercial activity
-Inspect road accessibility
-Review existing DC supply
-Review business recommendations
-Explore model robustness
-Export analytical results
-The dashboard represents the current analytical data snapshot rather than live charging-network telemetry.
-Technology Stack
-Programming
-Python
-Data Analysis
-Pandas
-NumPy
-Geospatial Analysis
-GeoPandas
-Shapely
-PyProj
-Visualization
-Plotly
-Streamlit
-Data Sources
-OpenStreetMap
-Overpass API
-EV registration data
-Project Structure
-GridIQ/
-│
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── 02_Data/
-│   ├── Raw/
-│   └── Processed/
-│
-├── 04_Python/
-│
-├── 05_Dashboard/
-│   ├── app.py
-│   ├── assets/
-│   ├── components/
-│   └── data/
-│
-└── 06_Documentation/
-How to Run
-1. Clone the repository
-git clone <repository-url>
-cd GridIQ
-2. Create a virtual environment
-python3 -m venv .venv
-Activate it:
-source .venv/bin/activate
-3. Install dependencies
-pip install -r requirements.txt
-4. Run the dashboard
-python3 -m streamlit run 05_Dashboard/app.py
-Limitations
-GridIQ is a screening and decision-support model.
-The current analysis does not directly model:
-Exact charging demand
-Charging utilization
-Traffic volume
-Land availability
-Land or lease cost
-Electricity connection capacity
-Transformer constraints
-CAPEX
-OPEX
-Revenue
-ROI
-Charger-level utilization
-Competition between individual charging stations
-These factors should be incorporated during detailed site-level feasibility analysis.
-Future Improvements
-Potential future extensions include:
-Traffic-volume data
-EV fleet or vehicle-density data
-Charger utilization data
-Electricity-grid capacity
-Land and rental economics
-Charging-station competition
-Travel-time analysis
-Network optimization
-Demand forecasting
-Station-level ROI modelling
-These are intentionally outside the current scope to keep the first analytical model transparent and interpretable.
-Final Business Recommendation
-Ghole Road and Dhole Patil Road should be treated as the first areas for detailed site investigation, while Aundh should first be evaluated for utilization of its existing charging capacity.
-GridIQ demonstrates how publicly available geospatial data can be transformed into a structured business decision framework.
-Author
-Ujwal Hake
-Computer Science Student
-Data Analytics · Geospatial Analytics · Business Intelligence
-Disclaimer
-GridIQ is an academic/portfolio data analytics project.
-The opportunity scores represent relative analytical priorities and should not be interpreted as investment, engineering, regulatory, or infrastructure-development recommendations without further site-level validation.
+Supply Gap Score × 0.25
+The resulting score ranges from 0 to 100 and represents relative opportunity across the study units.
+A higher score means an area deserves greater consideration for further investigation.
+It does not represent predicted charging demand, revenue, ROI or guaranteed site feasibility.
+10. Rank the Spatial Units
+The 81 spatial units are ranked from highest to lowest according to their opportunity score.
+This produces the complete analytical ranking used for subsequent sensitivity analysis and business prioritization.
+
+11. Sensitivity Analysis
+
+A weighted scoring model can be sensitive to assumptions about the relative importance of its components.
+GridIQ therefore tests 7 alternative weighting scenarios.
+The purpose is to answer:
+Do the leading opportunities remain strong when the relative importance of the model components changes?
+For each scenario, GridIQ evaluates:
+Scenario rank
+Average rank
+Best rank
+Worst rank
+Top-10 appearances
+Top-10 stability percentage
+
+12. Identify Robust Opportunities
+
+Sensitivity results are used to distinguish between:
+Robust opportunities
+Areas that remain highly ranked across the tested scenarios.
+Sensitive opportunities
+Areas whose rankings change substantially when model assumptions change.
+Examples of highly stable candidates include:
+Spatial Unit	Top-10 Stability
+PUNE_02 — Ghole Road	7/7
+PUNE_05 — Dhole Patil Road	7/7
+PUNE_07 — Nagar Road	7/7
+PUNE_03 — Kothrud Karveroad	7/7
+This provides additional confidence that the leading recommendations are not dependent on a single weighting configuration.
+
+13. Translate Analysis into Business Recommendations
+
+The final analytical results are converted into business-priority categories.
+Primary Site Investigation
+High opportunity score combined with strong supporting signals and robust ranking.
+Secondary Expansion Candidate
+Promising opportunity that warrants further investigation.
+Existing High-Activity Zone
+Strong underlying activity but meaningful existing charging supply requires utilization assessment before additional capacity is considered.
+PCMC Relative Priority
+The highest-ranked PCMC candidate within the current model, even if it does not qualify as a robust overall top-10 opportunity.
+
+
+14. Final Decision Framework
+
+GridIQ represents the screening stage of a larger infrastructure-planning process.
+Opportunity Score
+        ↓
+Priority Area
+        ↓
+Detailed Site Investigation
+        ↓
+Traffic Analysis
+        ↓
+Land / Parking Availability
+        ↓
+Electrical Grid Feasibility
+        ↓
+Utilization & Competition Analysis
+        ↓
+Financial Feasibility
+        ↓
+Final Site Selection
+
+
+
+Therefore:
+GridIQ identifies where investigation should begin; it does not replace site-level engineering, operational or financial feasibility analysis.
+
+```
