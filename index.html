@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujwal Hake — Data Analyst Portfolio</title>
+    <meta name="description" content="Personal portfolio of Ujwal Hake, Data Analyst and Computer Science Student specializing in Business Intelligence, Data Visualization, and Geospatial Analytics.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#F5F3EF',
+                            card: '#FFFFFF',
+                            text: '#1E242B',
+                            muted: '#4A5568',
+                            subtle: '#718096',
+                            border: '#E2DDD5',
+                            accent: '#2563EB',
+                            accentHover: '#1D4ED8',
+                            surface: '#EFECE6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F5F3EF;
+            color: #1E242B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle Fade In Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glass / Nav Blur */
+        .nav-blur {
+            background-color: rgba(245, 243, 239, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F3EF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4CEBF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A8A190;
+        }
+
+        /* Metric Line Decorator */
+        .metric-card {
+            background: #FFFFFF;
+            border: 1px solid #E2DDD5;
+            transition: all 0.2s ease;
+        }
+        .metric-card:hover {
+            border-color: #CBD5E1;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(30, 36, 43, 0.04);
+        }
+    </style>
+</head>
+<body class="selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- ========================================== -->
+    <!-- NAVIGATION BAR                             -->
+    <!-- ========================================== -->
+    <header class="fixed top-0 left-0 w-full z-50 nav-blur border-b border-brand-border/70 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+            <!-- Brand Identity with Avatar Icon -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 p-[2px] shadow-xs">
+                    <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-white text-xs font-black tracking-wider">
+                        UH
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-base tracking-tight text-brand-text group-hover:text-brand-accent transition-colors">UJWAL HAKE</span>
+                    <span class="text-[10px] font-semibold tracking-wider text-brand-subtle uppercase -mt-1">Data Analyst • Absolute Learner</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-brand-muted">
+                <a href="#about" class="hover:text-brand-text transition-colors">About</a>
+                <a href="#learner" class="hover:text-brand-text transition-colors text-amber-600 font-bold">⚡ Absolute Learner</a>
+                <a href="#approach" class="hover:text-brand-text transition-colors">My Approach</a>
+                <a href="#featured" class="hover:text-brand-text transition-colors">GridIQ Case Study</a>
+                <a href="#skills" class="hover:text-brand-text transition-colors">Skills</a>
+                <a href="#contact" class="hover:text-brand-text transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="hidden md:flex items-center gap-2">
+                <a href="tel:+918830637710" class="inline-flex items-center justify-center px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-text bg-white border border-brand-border rounded-lg shadow-2xs hover:bg-brand-surface hover:border-slate-300 transition-all">
+                    📞 8830637710
+                </a>
+                <a href="#contact" class="inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white bg-blue-600 rounded-lg shadow-2xs hover:bg-blue-700 transition-all">
+                    Contact Me
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden p-2 text-brand-text focus:outline-none" aria-label="Toggle Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#FAF8F5] border-b border-brand-border px-6 py-4 space-y-3 shadow-lg">
+            <a href="#about" class="block text-sm font-bold text-brand-text hover:text-brand-accent">About</a>
+            <a href="#learner" class="block text-sm font-bold text-amber-600 hover:text-amber-700">⚡ Absolute Learner Mindset</a>
+            <a href="#approach" class="block text-sm font-bold text-brand-text hover:text-brand-accent">My Approach</a>
+            <a href="#featured" class="block text-sm font-bold text-brand-text hover:text-brand-accent">GridIQ Case Study</a>
+            <a href="#skills" class="block text-sm font-bold text-brand-text hover:text-brand-accent">Skills</a>
+            <a href="#contact" class="block text-sm font-bold text-brand-text hover:text-brand-accent">Contact (8830637710)</a>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- HERO SECTION                               -->
+    <!-- ========================================== -->
+    <section class="pt-28 pb-12 md:pt-36 md:pb-16 px-5">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Profile Avatar, Absolute Learner & Google Certification Badges -->
+            <div class="reveal flex flex-wrap items-center gap-3 mb-6">
+                <div class="flex items-center gap-3 bg-white border border-brand-border px-3.5 py-1.5 rounded-full shadow-2xs">
+                    <div class="w-7 h-7 rounded-full bg-slate-900 text-white font-extrabold text-[11px] flex items-center justify-center">
+                        UH
+                    </div>
+                    <span class="text-xs font-bold text-brand-text">Ujwal Hake</span>
+                </div>
+                
+                <!-- ABSOLUTE LEARNER TAG -->
+                <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-300 shadow-2xs">
+                    <span class="text-xs">⚡</span>
+                    <span class="text-xs font-extrabold text-amber-900 tracking-wide uppercase">ABSOLUTE LEARNER</span>
+                </div>
+
+                <!-- Google Certification Hero Badge -->
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/O5TJ0S4DO7JE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 shadow-2xs hover:bg-blue-100 transition-colors">
+                    <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                    <span class="text-xs font-bold text-blue-900 tracking-wide">Google Certified Data Analyst ↗</span>
+                </a>
+
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-300/80">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                    <span class="text-xs font-bold text-emerald-900 tracking-wide">Open to Opportunities</span>
+                </div>
+            </div>
+
+            <!-- Main Headline -->
+            <div class="reveal mb-5">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.12] text-brand-text">
+                    I turn complex data into clear, high-conviction business decisions.
+                </h1>
+            </div>
+
+            <!-- Short Supporting Paragraph -->
+            <p class="reveal text-base md:text-lg text-brand-muted leading-relaxed font-medium mb-8 max-w-2xl">
+                Computer Science student, <strong class="text-brand-text">Google Certified Data Analyst</strong>, and relentless <strong class="text-amber-700">Absolute Learner</strong> building spatial optimization models, analytical pipelines, and decision dashboards that connect data to real business priorities.
+            </p>
+
+            <!-- Buttons -->
+            <div class="reveal flex flex-wrap items-center gap-3">
+                <a href="#featured" class="inline-flex items-center justify-center px-5 py-3 text-xs font-bold uppercase tracking-wider text-white bg-brand-text rounded-xl shadow-xs hover:bg-slate-800 transition-all gap-2">
+                    View GridIQ Case Study ↓
+                </a>
+                <a href="https://gridiq-ev-charging.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 text-xs font-bold uppercase tracking-wider text-brand-text bg-white border border-brand-border rounded-xl hover:bg-brand-surface transition-all gap-2">
+                    Live Streamlit App ↗
+                </a>
+                <a href="mailto:ujwalhake09@gmail.com" class="inline-flex items-center justify-center px-4 py-3 text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-all gap-1.5">
+                    ✉️ ujwalhake09@gmail.com
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ABOUT SECTION                              -->
+    <!-- ========================================== -->
+    <section id="about" class="py-12 border-t border-brand-border/70 bg-white/60 px-5">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                
+                <div class="md:col-span-3">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-brand-subtle">ABOUT ME</span>
+                    <h2 class="text-xl font-extrabold text-brand-text mt-1">Analytical Mindset</h2>
+                </div>
+
+                <div class="md:col-span-9 space-y-4 text-brand-muted text-sm md:text-base leading-relaxed">
+                    <p class="reveal font-medium">
+                        I am a Computer Science student, <strong class="text-brand-text">Google Certified Data Analyst</strong>, and self-driven <strong class="text-brand-text">Absolute Learner</strong> focused on <strong class="text-brand-text">Data Analytics, Business Intelligence, and Geospatial Optimization</strong>.
+                    </p>
+                    <p class="reveal">
+                        I specialize in looking past raw numbers to understand the underlying commercial question, building clean SQL & Python pipelines, and designing dashboards that answer critical business questions with zero ambiguity.
+                    </p>
+
+                    <!-- Google Data Analytics Certification Highlight Card -->
+                    <div class="reveal bg-white border border-blue-200 rounded-xl p-5 shadow-2xs mt-4 border-l-4 border-l-blue-600">
+                        <div class="flex items-center justify-between gap-3 mb-2 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                                </svg>
+                                <h3 class="text-sm font-extrabold text-brand-text">Google Data Analytics Professional Certificate</h3>
+                            </div>
+                            <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/O5TJ0S4DO7JE" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-700 uppercase tracking-wider bg-blue-50 px-2.5 py-1 rounded border border-blue-200 hover:bg-blue-100 transition-colors">
+                                View & Verify Credential ↗
+                            </a>
+                        </div>
+                        <p class="text-xs text-brand-muted leading-relaxed mb-3">
+                            Completed 9 rigorous, hands-on courses certified by Google Global Director Amanda Brophy, demonstrating mastery in SQL querying, Python/R data wrangling, Tableau visualization, statistical analysis, and decision-driven business reporting.
+                        </p>
+                        <div class="text-[11px] text-slate-500 font-mono">
+                            Verification ID: <span class="text-brand-text font-bold">O5TJ0S4DO7JE</span> &nbsp;•&nbsp; Coursera Specialization
+                        </div>
+                    </div>
+
+                    <!-- Compact Pill List -->
+                    <div class="reveal pt-2">
+                        <div class="flex flex-wrap gap-2 text-xs font-bold text-brand-text">
+                            <span class="px-3 py-1 bg-white border border-brand-border rounded-md shadow-2xs">Python & Data Pipelines</span>
+                            <span class="px-3 py-1 bg-white border border-brand-border rounded-md shadow-2xs">SQL Database Modeling</span>
+                            <span class="px-3 py-1 bg-white border border-brand-border rounded-md shadow-2xs">Power BI & Tableau</span>
+                            <span class="px-3 py-1 bg-white border border-brand-border rounded-md shadow-2xs">Geospatial Analytics (GIS)</span>
+                            <span class="px-3 py-1 bg-white border border-brand-border rounded-md shadow-2xs">Multi-Criteria Decision Modeling (MCDM)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ABSOLUTE LEARNER SHOWCASE SECTION          -->
+    <!-- ========================================== -->
+    <section id="learner" class="py-14 border-t border-brand-border/70 bg-amber-50/30 px-5">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="reveal mb-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold uppercase tracking-wider mb-2">
+                    ⚡ Growth Mindset & Philosophy
+                </div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brand-text tracking-tight">
+                    The "Absolute Learner" Identity
+                </h2>
+                <p class="text-xs md:text-sm text-brand-muted mt-1 max-w-2xl">
+                    I believe technical tools evolve rapidly, but an insatiable appetite to learn, build, and solve difficult problems creates lasting analytical impact.
+                </p>
+            </div>
+
+            <!-- Absolute Learner 3 Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                <div class="reveal bg-white border border-amber-200/80 rounded-xl p-5 shadow-2xs border-t-4 border-t-amber-500">
+                    <div class="text-2xl mb-2">🚀</div>
+                    <h3 class="text-sm font-extrabold text-brand-text mb-1">Continuous Skill Acquisition</h3>
+                    <p class="text-xs text-brand-muted leading-relaxed">
+                        Proactively mastering emerging toolchains — from SQL performance tuning and GeoPandas spatial indexing to building full-stack Streamlit decision engines from scratch.
+                    </p>
+                </div>
+
+                <div class="reveal bg-white border border-blue-200/80 rounded-xl p-5 shadow-2xs border-t-4 border-t-blue-500">
+                    <div class="text-2xl mb-2">🧠</div>
+                    <h3 class="text-sm font-extrabold text-brand-text mb-1">Translating Theory into Code</h3>
+                    <p class="text-xs text-brand-muted leading-relaxed">
+                        Never satisfied with surface tutorials. I implement complex multi-criteria decision algorithms (MCDM/AHP) and test 7-scenario sensitivity matrices on real-world civic datasets.
+                    </p>
+                </div>
+
+                <div class="reveal bg-white border border-emerald-200/80 rounded-xl p-5 shadow-2xs border-t-4 border-t-emerald-500">
+                    <div class="text-2xl mb-2">🎯</div>
+                    <h3 class="text-sm font-extrabold text-brand-text mb-1">Relentless Business Focus</h3>
+                    <p class="text-xs text-brand-muted leading-relaxed">
+                        Every model must answer a concrete question: <em>"Where is capital best allocated?"</em> Learning how to communicate analytical findings in plain English for executives.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- HOW I APPROACH PROBLEMS (FEATURED FLOW)    -->
+    <!-- ========================================== -->
+    <section id="approach" class="py-14 border-t border-brand-border/70 px-5">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="reveal mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-accent">MY PROBLEM-SOLVING METHOD</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brand-text tracking-tight mt-1">
+                    How I approach problems
+                </h2>
+                <p class="text-xs md:text-sm text-brand-muted mt-1">
+                    A rigorous 4-step framework applied to every data project.
+                </p>
+            </div>
+
+            <!-- 4-Step Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="reveal bg-white border border-brand-border rounded-xl p-5 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-2xl font-black font-mono text-brand-accent block mb-2">01</span>
+                        <h3 class="text-sm font-extrabold text-brand-text mb-1">Define Business Question</h3>
+                        <p class="text-xs text-brand-muted leading-normal">
+                            Clarify the exact decision, capital constraint, and success metrics before querying data.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="reveal bg-white border border-brand-border rounded-xl p-5 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-2xl font-black font-mono text-brand-accent block mb-2">02</span>
+                        <h3 class="text-sm font-extrabold text-brand-text mb-1">Clean & Connect Data</h3>
+                        <p class="text-xs text-brand-muted leading-normal">
+                            Extract, standardize, and spatially join disparate public, civic, and commercial datasets.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="reveal bg-white border border-brand-border rounded-xl p-5 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-2xl font-black font-mono text-brand-accent block mb-2">03</span>
+                        <h3 class="text-sm font-extrabold text-brand-text mb-1">Model & Validate Rigor</h3>
+                        <p class="text-xs text-brand-muted leading-normal">
+                            Build multi-criteria scoring models and prove stability via multi-scenario sensitivity tests.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="reveal bg-white border border-brand-border rounded-xl p-5 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-2xl font-black font-mono text-brand-accent block mb-2">04</span>
+                        <h3 class="text-sm font-extrabold text-brand-text mb-1">Deliver Decision Dashboards</h3>
+                        <p class="text-xs text-brand-muted leading-normal">
+                            Provide intuitive executive tools with phased rollout plans and actionable site shortlists.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FEATURED CASE STUDY: GRIDIQ (4 QUESTIONS)  -->
+    <!-- ========================================== -->
+    <section id="featured" class="py-16 border-t border-brand-border/70 bg-white/40 px-5">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Header -->
+            <div class="reveal mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-brand-accent">FEATURED CASE STUDY</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-brand-text tracking-tight mt-1">
+                        GridIQ — EV Charging Network Analytics
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="https://gridiq-ev-charging.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-1.5 text-xs font-bold text-white bg-brand-accent rounded-lg hover:bg-brand-accentHover transition-colors gap-1">
+                        Live Streamlit App ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- The 4 Core Business Questions Framework -->
+            <div class="reveal bg-white border border-brand-border rounded-2xl p-6 md:p-8 mb-6 shadow-2xs">
+                <div class="mb-6">
+                    <span class="text-xs font-extrabold text-blue-600 uppercase tracking-wider block mb-1">EXECUTIVE DECISION FRAMEWORK</span>
+                    <h3 class="text-xl font-extrabold text-brand-text">Answering the 4 Core Business Questions</h3>
+                </div>
+
+                <div class="space-y-5">
+                    
+                    <!-- Question 1 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-sm font-extrabold text-blue-600">1️⃣ What did you build?</span>
+                        </div>
+                        <p class="text-xs text-brand-muted leading-relaxed">
+                            A geospatial Multi-Criteria Decision Model (MCDM) and interactive decision dashboard evaluating <strong>81 spatial units (15 Pune PMC wards + 66 PCMC wards)</strong> across 1,846 commercial POIs, 6,531 road polylines, and 18 operational DC stations to eliminate blind EV infrastructure investment.
+                        </p>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-sm font-extrabold text-amber-600">2️⃣ Where are the opportunities?</span>
+                        </div>
+                        <p class="text-xs text-brand-muted leading-relaxed">
+                            Central urban corridors in Pune with high retail dwell-time and dense arterial traffic that currently have <strong>0 assigned DC fast chargers</strong>. Specifically: <strong>Ghole Road (#1, Score: 80.52)</strong>, <strong>Dhole Patil Road (#2, Score: 76.39)</strong>, and <strong>Kasba Vishrambaugwada (#5, Score: 54.56)</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-sm font-extrabold text-emerald-600">3️⃣ What does the analysis recommend?</span>
+                        </div>
+                        <p class="text-xs text-brand-muted leading-relaxed">
+                            A <strong>3-Phase Capital Rollout</strong>: Phase 1 (Deploy 4–6 DC Fast Chargers in Ghole Rd & Dhole Patil Rd), Phase 2 (Nagar Rd & Kothrud), Phase 3 (PCMC Ward 54). <em>Strategic Capital Warning:</em> Audit existing charger utilization in Aundh (#3 rank) before deploying additional capex.
+                        </p>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-sm font-extrabold text-indigo-600">4️⃣ Can we trust the recommendation?</span>
+                        </div>
+                        <p class="text-xs text-brand-muted leading-relaxed">
+                            <strong>100% Rank Stability:</strong> Top targets remained #1 and #2 across all <strong>7 sensitivity weighting scenarios tested</strong> (ranging from Heavy Commercial 55% to Heavy Accessibility 45% to Heavy Supply Deficit 60%), proving rankings are driven by genuine spatial fundamentals.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Metric Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6 mt-6 border-t border-brand-border/70">
+                    <div class="metric-card p-3 rounded-xl text-center">
+                        <div class="text-2xl font-extrabold text-brand-text">81</div>
+                        <div class="text-[10px] font-bold text-brand-subtle uppercase mt-0.5">Spatial Units</div>
+                    </div>
+                    <div class="metric-card p-3 rounded-xl text-center">
+                        <div class="text-2xl font-extrabold text-brand-text">1,846</div>
+                        <div class="text-[10px] font-bold text-brand-subtle uppercase mt-0.5">Commercial POIs</div>
+                    </div>
+                    <div class="metric-card p-3 rounded-xl text-center">
+                        <div class="text-2xl font-extrabold text-brand-text">6,531</div>
+                        <div class="text-[10px] font-bold text-brand-subtle uppercase mt-0.5">Road Polylines</div>
+                    </div>
+                    <div class="metric-card p-3 rounded-xl text-center">
+                        <div class="text-2xl font-extrabold text-brand-text">18</div>
+                        <div class="text-[10px] font-bold text-brand-subtle uppercase mt-0.5">DC Stations</div>
+                    </div>
+                    <div class="metric-card p-3 rounded-xl text-center col-span-2 sm:col-span-1">
+                        <div class="text-2xl font-extrabold text-emerald-600">100%</div>
+                        <div class="text-[10px] font-bold text-brand-subtle uppercase mt-0.5">Stability Proof</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="reveal flex flex-wrap items-center gap-3 pt-2">
+                <a href="https://gridiq-ev-charging.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-brand-text rounded-xl hover:bg-slate-800 transition-colors gap-2">
+                    Open Live Streamlit App ↗
+                </a>
+                <a href="https://github.com/UjwalHake/GridIQ-EV-Charging-Network-Analytics" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-brand-text bg-white border border-brand-border rounded-xl hover:bg-brand-surface transition-colors gap-2">
+                    View Code on GitHub ↗
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SKILLS MATRIX                              -->
+    <!-- ========================================== -->
+    <section id="skills" class="py-14 border-t border-brand-border/70 bg-white/50 px-5">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="reveal mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-subtle">SKILLS & TOOLS</span>
+                <h2 class="text-2xl font-extrabold text-brand-text mt-1">Technical Stack</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="reveal bg-white border border-brand-border rounded-xl p-4 shadow-2xs">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-3">DATA ANALYTICS</h3>
+                    <ul class="space-y-1.5 text-xs font-semibold text-brand-text">
+                        <li>• Python (Pandas, NumPy)</li>
+                        <li>• SQL Query Modeling</li>
+                        <li>• EDA & Data Cleaning</li>
+                        <li>• Statistical Analysis</li>
+                        <li>• Decision Frameworks</li>
+                    </ul>
+                </div>
+
+                <div class="reveal bg-white border border-brand-border rounded-xl p-4 shadow-2xs">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 mb-3">VISUALIZATION</h3>
+                    <ul class="space-y-1.5 text-xs font-semibold text-brand-text">
+                        <li>• Power BI</li>
+                        <li>• Tableau</li>
+                        <li>• Plotly Interactive</li>
+                        <li>• Streamlit Web Apps</li>
+                        <li>• Executive Dashboards</li>
+                    </ul>
+                </div>
+
+                <div class="reveal bg-white border border-brand-border rounded-xl p-4 shadow-2xs">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-3">GEOSPATIAL</h3>
+                    <ul class="space-y-1.5 text-xs font-semibold text-brand-text">
+                        <li>• GeoPandas & Shapely</li>
+                        <li>• PyDeck GL Mapping</li>
+                        <li>• OpenStreetMap Data</li>
+                        <li>• Spatial Joins & GIS</li>
+                        <li>• Proximity Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="reveal bg-white border border-brand-border rounded-xl p-4 shadow-2xs">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-600 mb-3">TOOLS & METHODS</h3>
+                    <ul class="space-y-1.5 text-xs font-semibold text-brand-text">
+                        <li>• Git & GitHub</li>
+                        <li>• Advanced Excel</li>
+                        <li>• Multi-Criteria (MCDM)</li>
+                        <li>• Sensitivity Simulation</li>
+                        <li>• AI-Assisted Analytics</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- RESUME & CONTACT                           -->
+    <!-- ========================================== -->
+    <section id="contact" class="py-16 border-t border-brand-border/70 px-5 text-center">
+        <div class="max-w-3xl mx-auto">
+            
+            <div class="reveal mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-accent block mb-2">LET'S CONNECT</span>
+                <h2 class="text-3xl font-extrabold text-brand-text tracking-tight mb-2">
+                    Let's discuss data opportunities.
+                </h2>
+                <p class="text-xs md:text-sm text-brand-muted">
+                    Open to Data Analyst, Business Intelligence, and Analytics Engineering roles.
+                </p>
+            </div>
+
+            <!-- Contact Cards -->
+            <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto mb-8">
+                <a href="tel:+918830637710" class="p-4 bg-white border border-brand-border rounded-xl hover:border-blue-500 hover:shadow-xs transition-all text-left">
+                    <div class="text-xs text-brand-subtle font-bold uppercase mb-1">Phone Number</div>
+                    <div class="text-sm font-extrabold text-brand-text">+91 8830637710</div>
+                </a>
+                <a href="mailto:ujwalhake09@gmail.com" class="p-4 bg-white border border-brand-border rounded-xl hover:border-blue-500 hover:shadow-xs transition-all text-left">
+                    <div class="text-xs text-brand-subtle font-bold uppercase mb-1">Email Address</div>
+                    <div class="text-sm font-extrabold text-brand-text">ujwalhake09@gmail.com</div>
+                </a>
+            </div>
+
+            <div class="reveal flex flex-wrap items-center justify-center gap-3 mb-8">
+                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/O5TJ0S4DO7JE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 transition-all gap-2 shadow-2xs">
+                    Verified Google Certificate ↗
+                </a>
+                <a href="https://github.com/UjwalHake/GridIQ-EV-Charging-Network-Analytics" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-brand-text rounded-xl hover:bg-slate-800 transition-all gap-2 shadow-2xs">
+                    GitHub Profile ↗
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-brand-text bg-white border border-brand-border rounded-xl hover:bg-brand-surface transition-all gap-2">
+                    LinkedIn Profile ↗
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER                                     -->
+    <!-- ========================================== -->
+    <footer class="py-6 border-t border-brand-border/70 bg-white text-xs text-brand-subtle px-5">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <div class="w-5 h-5 rounded-full bg-slate-900 text-white font-extrabold text-[9px] flex items-center justify-center">
+                    UH
+                </div>
+                <strong class="text-brand-text font-bold">Ujwal Hake</strong> &nbsp;•&nbsp; Data Analyst
+            </div>
+            <div>
+                © 2026 Ujwal Hake. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for mobile menu & scroll reveal -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(revealCallback, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
