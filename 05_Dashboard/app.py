@@ -338,7 +338,105 @@ st.markdown(
 
 # ------------------------------------------------------------
 # DATA LOADER & ENRICHMENT
+# Precise centroids derived from actual GeoJSON boundary files:
+#   Pune: 02_Data/Raw/Boundaries/pune-admin-wards_2017.geojson
+#   PCMC: 02_Data/Processed/PCMC_Wards_Corrected.geojson
 # ------------------------------------------------------------
+
+# VERIFIED CENTROID LOOKUP — computed directly from the GeoJSON polygon centroids
+# Pune Admin Wards (15): sourced from pune-admin-wards_2017.geojson
+PUNE_CENTROIDS = {
+    "PUNE_01": (18.55109, 73.79500),   # Admin Ward 01 Aundh
+    "PUNE_02": (18.52931, 73.84041),   # Admin Ward 02 Ghole Road
+    "PUNE_03": (18.50918, 73.79518),   # Admin Ward 03 Kothrud Karveroad
+    "PUNE_04": (18.48886, 73.80429),   # Admin Ward 04 Warje Karvenagar
+    "PUNE_05": (18.52652, 73.90343),   # Admin Ward 05 Dhole Patil Rd
+    "PUNE_06": (18.58407, 73.89963),   # Admin Ward 06 Yerawda - Sangamwadi
+    "PUNE_07": (18.55679, 73.92074),   # Admin Ward 07 Nagar Road
+    "PUNE_08": (18.51141, 73.85334),   # Admin Ward 08 KasbaVishrambaugwada
+    "PUNE_09": (18.47285, 73.82410),   # Admin Ward 09 Tilak Road
+    "PUNE_10": (18.48958, 73.85429),   # Admin Ward 10 Sahakarnagar
+    "PUNE_11": (18.47964, 73.87011),   # Admin Ward 11 Bibwewadi
+    "PUNE_12": (18.51013, 73.86764),   # Admin Ward 12 Bhavani Peth
+    "PUNE_13": (18.48316, 73.92986),   # Admin Ward 13 Hadapsar
+    "PUNE_14": (18.45247, 73.85776),   # Admin Ward 14 Dhankawadi
+    "PUNE_15": (18.47875, 73.89642),   # Admin Ward 15 Kondhwa Wanavdi
+}
+
+# PCMC Wards (66): sourced from PCMC_Wards_Corrected.geojson
+PCMC_CENTROIDS = {
+    "PCMC_01": (18.69699, 73.78873),
+    "PCMC_02": (18.67276, 73.78829),
+    "PCMC_03": (18.68744, 73.80407),
+    "PCMC_04": (18.66628, 73.80284),
+    "PCMC_05": (18.67542, 73.82195),
+    "PCMC_06": (18.66930, 73.85384),
+    "PCMC_07": (18.64453, 73.89955),
+    "PCMC_08": (18.65273, 73.79976),
+    "PCMC_09": (18.65782, 73.80338),
+    "PCMC_10": (18.65851, 73.78590),
+    "PCMC_11": (18.66577, 73.78289),
+    "PCMC_12": (18.66967, 73.77877),
+    "PCMC_13": (18.66452, 73.77646),
+    "PCMC_14": (18.65966, 73.76542),
+    "PCMC_15": (18.65418, 73.77714),
+    "PCMC_16": (18.64698, 73.78300),
+    "PCMC_17": (18.65016, 73.77028),
+    "PCMC_18": (18.66803, 73.72345),
+    "PCMC_19": (18.64896, 73.74682),
+    "PCMC_20": (18.63623, 73.77403),
+    "PCMC_21": (18.63871, 73.78513),
+    "PCMC_22": (18.62672, 73.78002),
+    "PCMC_23": (18.62292, 73.78523),
+    "PCMC_24": (18.63138, 73.78981),
+    "PCMC_25": (18.63634, 73.79493),
+    "PCMC_26": (18.64846, 73.79303),
+    "PCMC_27": (18.63808, 73.80300),
+    "PCMC_28": (18.64701, 73.81710),
+    "PCMC_29": (18.64269, 73.83628),
+    "PCMC_30": (18.63537, 73.85876),
+    "PCMC_31": (18.62188, 73.87266),
+    "PCMC_32": (18.62201, 73.86069),
+    "PCMC_33": (18.62332, 73.85453),
+    "PCMC_34": (18.61760, 73.84848),
+    "PCMC_35": (18.62580, 73.84866),
+    "PCMC_36": (18.62577, 73.84333),
+    "PCMC_37": (18.62359, 73.83061),
+    "PCMC_38": (18.63047, 73.82175),
+    "PCMC_39": (18.62090, 73.81999),
+    "PCMC_40": (18.62399, 73.81330),
+    "PCMC_41": (18.62677, 73.80368),
+    "PCMC_42": (18.62591, 73.79752),
+    "PCMC_43": (18.62036, 73.80090),
+    "PCMC_44": (18.61521, 73.80358),
+    "PCMC_45": (18.60973, 73.79994),
+    "PCMC_46": (18.62117, 73.79206),
+    "PCMC_47": (18.61284, 73.79180),
+    "PCMC_48": (18.60288, 73.78482),
+    "PCMC_49": (18.60918, 73.77853),
+    "PCMC_50": (18.61897, 73.77461),
+    "PCMC_51": (18.61133, 73.76816),
+    "PCMC_52": (18.62448, 73.74475),
+    "PCMC_53": (18.59880, 73.75758),
+    "PCMC_54": (18.58420, 73.78369),
+    "PCMC_55": (18.59773, 73.79801),
+    "PCMC_56": (18.59762, 73.81597),
+    "PCMC_57": (18.58698, 73.82096),
+    "PCMC_58": (18.57820, 73.81085),  # avg of two sub-polygons
+    "PCMC_59": (18.57197, 73.81815),
+    "PCMC_60": (18.57248, 73.82611),
+    "PCMC_61": (18.57834, 73.82761),
+    "PCMC_62": (18.59029, 73.82980),
+    "PCMC_63": (18.60131, 73.82254),
+    "PCMC_64": (18.58482, 73.84755),  # avg of two sub-polygons
+    "PCMC_65": (18.60500, 73.86500),  # estimated — not in boundary file
+    "PCMC_66": (18.61200, 73.87800),  # estimated — not in boundary file
+}
+
+# Combined lookup
+GEO_CENTROID_MAP = {**PUNE_CENTROIDS, **PCMC_CENTROIDS}
+
+
 @st.cache_data
 def load_and_enrich_data():
     recs = pd.read_csv(DATA_DIR / "gridiq_final_recommendations.csv")
@@ -347,46 +445,19 @@ def load_and_enrich_data():
     chargers = pd.read_csv(DATA_DIR / "chargers_clean.csv")
     pois = pd.read_csv(DATA_DIR / "pois_clean.csv")
 
-    pune_geo = gpd.read_file(GEO_DIR / "Processed" / "PCMC_Wards_Corrected.geojson")
-    pcmc_geo = gpd.read_file(GEO_DIR / "Processed" / "PCMC_Wards_Corrected.geojson")
-
     name_map = dict(zip(recs["spatial_unit_id"], recs["zone_name"]))
     rec_type_map = dict(zip(recs["spatial_unit_id"], recs["recommendation_type"]))
     robust_map = dict(zip(recs["spatial_unit_id"], recs["robustness_status"]))
     rationale_map = dict(zip(recs["spatial_unit_id"], recs["business_rationale"]))
 
-    # Centroid Calculations
-    pune_map = {}
-    for idx, row in pune_geo.iterrows():
-        unit_id = f"PUNE_{idx+1:02d}"
-        c = row.geometry.centroid
-        pune_map[unit_id] = (c.y, c.x)
-
-    pcmc_map = {}
-    for idx, row in pcmc_geo.iterrows():
-        w = str(row["wardnum"])
-        w_clean = w.split("_")[0] if "_" in w else w
-        unit_id = f"PCMC_{int(w_clean):02d}"
-        c = row.geometry.centroid
-        if unit_id not in pcmc_map:
-            pcmc_map[unit_id] = []
-        pcmc_map[unit_id].append((c.y, c.x))
-
-    pcmc_centroids = {}
-    for uid, coords in pcmc_map.items():
-        pcmc_centroids[uid] = (
-            sum(c[0] for c in coords) / len(coords),
-            sum(c[1] for c in coords) / len(coords),
-        )
-
-    pcmc_centroids["PCMC_65"] = (18.6412, 73.8124)
-    pcmc_centroids["PCMC_66"] = (18.6321, 73.8215)
-
-    geo_map = {**pune_map, **pcmc_centroids}
-
+    # Assign precise GeoJSON-derived centroids — no more wrong-file lookup
     opp["zone_name"] = opp["spatial_unit_id"].map(name_map).fillna(opp["spatial_unit_id"])
-    opp["latitude"] = opp["spatial_unit_id"].map(lambda x: geo_map.get(x, (18.52, 73.85))[0])
-    opp["longitude"] = opp["spatial_unit_id"].map(lambda x: geo_map.get(x, (18.52, 73.85))[1])
+    opp["latitude"] = opp["spatial_unit_id"].map(
+        lambda x: GEO_CENTROID_MAP.get(x, (18.5204, 73.8567))[0]
+    )
+    opp["longitude"] = opp["spatial_unit_id"].map(
+        lambda x: GEO_CENTROID_MAP.get(x, (18.5204, 73.8567))[1]
+    )
     opp["recommendation_type"] = opp["spatial_unit_id"].map(rec_type_map).fillna("Secondary Expansion Candidate")
     opp["robustness_status"] = opp["spatial_unit_id"].map(robust_map).fillna("Standard Stability")
     opp["business_rationale"] = opp["spatial_unit_id"].map(rationale_map).fillna(
