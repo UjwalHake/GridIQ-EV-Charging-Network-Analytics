@@ -10,4 +10,3 @@ __pycache__/
 
 # Raw snapshots under 02_Data/Raw/ are intentionally tracked (~9 MB total)
 # so `python3 run_pipeline.py` can regenerate every output offline.
-02_Data/Raw/Traffic/
