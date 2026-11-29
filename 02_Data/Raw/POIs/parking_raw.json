@@ -1,0 +1,2549 @@
+{
+  "version": 0.6,
+  "generator": "GridIQ",
+  "elements": [
+    {
+      "type": "node",
+      "id": 1054638337,
+      "lat": 18.5006121,
+      "lon": 73.8462994,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1225158550,
+      "lat": 18.5378817,
+      "lon": 73.9125732,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2273971079,
+      "lat": 18.5220938,
+      "lon": 73.8412187,
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "50",
+        "check_date:fee": "2023-08-07",
+        "fee": "yes",
+        "layer": "-1",
+        "name": "FC Road",
+        "parking": "underground",
+        "supervised": "yes",
+        "transportation": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9504125043,
+      "lat": 18.5166223,
+      "lon": 73.8774097,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 65157955,
+      "center": {
+        "lat": 18.4886923,
+        "lon": 73.8649142
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 106483591,
+      "center": {
+        "lat": 18.5283085,
+        "lon": 73.8750886
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 108034251,
+      "center": {
+        "lat": 18.5154707,
+        "lon": 73.8802939
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 121896445,
+      "center": {
+        "lat": 18.512631,
+        "lon": 73.8555997
+      },
+      "tags": {
+        "amenity": "parking",
+        "building": "yes",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 121896447,
+      "center": {
+        "lat": 18.5137653,
+        "lon": 73.8559073
+      },
+      "tags": {
+        "amenity": "parking",
+        "building": "yes",
+        "name": "Hutatma Babu Genu Parking",
+        "name:en": "Hutatma Babu Genu Parking",
+        "name:mr": "हुतात्मा बाबू गेनू वाहनतळ",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 121897348,
+      "center": {
+        "lat": 18.5203116,
+        "lon": 73.8557119
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 121897352,
+      "center": {
+        "lat": 18.5202658,
+        "lon": 73.8549412
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 148788427,
+      "center": {
+        "lat": 18.5536036,
+        "lon": 73.9053138
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 173255480,
+      "center": {
+        "lat": 18.5306689,
+        "lon": 73.9186803
+      },
+      "tags": {
+        "amenity": "parking",
+        "name": "Basho's Parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 210718056,
+      "center": {
+        "lat": 18.5201029,
+        "lon": 73.8463644
+      },
+      "tags": {
+        "amenity": "parking",
+        "disused": "yes",
+        "fee": "yes",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 210718057,
+      "center": {
+        "lat": 18.508527,
+        "lon": 73.8405286
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 215535684,
+      "center": {
+        "lat": 18.5023532,
+        "lon": 73.8564617
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217278887,
+      "center": {
+        "lat": 18.5318831,
+        "lon": 73.8523801
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217431387,
+      "center": {
+        "lat": 18.5179752,
+        "lon": 73.8445492
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "yes",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217659261,
+      "center": {
+        "lat": 18.5148669,
+        "lon": 73.924695
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "yes",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217773607,
+      "center": {
+        "lat": 18.5150227,
+        "lon": 73.851354
+      },
+      "tags": {
+        "amenity": "parking",
+        "building": "yes",
+        "fee": "yes",
+        "name": "Hamalwada Parking",
+        "name:mr": "हमालवाडा वाहनतळ",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 217773654,
+      "center": {
+        "lat": 18.5149111,
+        "lon": 73.8481305
+      },
+      "tags": {
+        "amenity": "parking",
+        "building": "yes",
+        "fee": "yes",
+        "name": "Kridamaharshi Haribhau Sane Parking",
+        "name:mr": "क्रिडामहर्षी हरिभाऊ साने वाहनतळ",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 218059632,
+      "center": {
+        "lat": 18.5149034,
+        "lon": 73.8564236
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 218681376,
+      "center": {
+        "lat": 18.5302244,
+        "lon": 73.8737188
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "yes",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 222532026,
+      "center": {
+        "lat": 18.528774,
+        "lon": 73.8554192
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 264444910,
+      "center": {
+        "lat": 18.513939,
+        "lon": 73.8470339
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 278365226,
+      "center": {
+        "lat": 18.5101861,
+        "lon": 73.9281015
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 280784427,
+      "center": {
+        "lat": 18.5284533,
+        "lon": 73.8553739
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 280809750,
+      "center": {
+        "lat": 18.5101612,
+        "lon": 73.928599
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 359796004,
+      "center": {
+        "lat": 18.5401921,
+        "lon": 73.8642361
+      },
+      "tags": {
+        "access": "permit",
+        "addr:city": "Pune",
+        "addr:district": "maharastra",
+        "addr:housenumber": "sangamwadi",
+        "addr:postcode": "411001",
+        "addr:street": "Sangamwadi Road",
+        "amenity": "parking",
+        "building:levels": "2",
+        "capacity": "78",
+        "capacity:disabled": "70",
+        "charge": "19 INR",
+        "fee": "yes",
+        "height": "9",
+        "name": "yuvraj mantion",
+        "operator": "yuvraj",
+        "operator:type": "business",
+        "payment:cash": "yes",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 438990090,
+      "center": {
+        "lat": 18.5463988,
+        "lon": 73.9124018
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "name": "Cybage Multi-Level Parking",
+        "operator": "Cybage Software Pvt Ltd",
+        "park_ride": "yes",
+        "parking": "multi-storey",
+        "supervised": "yes",
+        "surface": "paved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 531059293,
+      "center": {
+        "lat": 18.5119718,
+        "lon": 73.9276809
+      },
+      "tags": {
+        "access": "permissive",
+        "amenity": "parking",
+        "parking": "surface",
+        "supervised": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 661187156,
+      "center": {
+        "lat": 18.5299571,
+        "lon": 73.8560567
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "name": "COEP Parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 816877894,
+      "center": {
+        "lat": 18.5645776,
+        "lon": 73.8512678
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "25",
+        "capacity:disabled": "25",
+        "fee": "no",
+        "operator": "Khadki Business Centre",
+        "operator:type": "public",
+        "parking": "surface",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 888612546,
+      "center": {
+        "lat": 18.4758322,
+        "lon": 73.8443444
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 888612547,
+      "center": {
+        "lat": 18.4761057,
+        "lon": 73.8448459
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 963119304,
+      "center": {
+        "lat": 18.46131,
+        "lon": 73.8562437
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1031085902,
+      "center": {
+        "lat": 18.5163496,
+        "lon": 73.8761112
+      },
+      "tags": {
+        "access": "permissive",
+        "amenity": "parking",
+        "capacity": "5",
+        "capacity:disabled": "5",
+        "charge": "20 2 wheeler 40 4 wheeler",
+        "fee": "yes",
+        "parking": "lane",
+        "payment:cash": "yes",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1095429117,
+      "center": {
+        "lat": 18.4595514,
+        "lon": 73.8575399
+      },
+      "tags": {
+        "amenity": "parking",
+        "operator": "Bike Parking",
+        "parking": "surface",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1117315337,
+      "center": {
+        "lat": 18.5744261,
+        "lon": 73.9623651
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "30",
+        "fee": "no",
+        "operator": "PMPML",
+        "operator:type": "public",
+        "parking": "surface",
+        "surface": "pmpml_bus_parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1117566215,
+      "center": {
+        "lat": 18.5165012,
+        "lon": 73.8435149
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1120280794,
+      "center": {
+        "lat": 18.5253232,
+        "lon": 73.8767878
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1148133235,
+      "center": {
+        "lat": 18.5005822,
+        "lon": 73.8542641
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1148133772,
+      "center": {
+        "lat": 18.5216991,
+        "lon": 73.8410667
+      },
+      "tags": {
+        "amenity": "parking",
+        "orientation": "parallel",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1148135120,
+      "center": {
+        "lat": 18.5594009,
+        "lon": 73.9126385
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1148135206,
+      "center": {
+        "lat": 18.5032306,
+        "lon": 73.8757443
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1148135498,
+      "center": {
+        "lat": 18.5169882,
+        "lon": 73.8711246
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1152825476,
+      "center": {
+        "lat": 18.5221066,
+        "lon": 73.8785424
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1184785024,
+      "center": {
+        "lat": 18.5161387,
+        "lon": 73.8797107
+      },
+      "tags": {
+        "amenity": "parking",
+        "charge": "₹20/तास",
+        "covered": "no",
+        "fee": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1214765510,
+      "center": {
+        "lat": 18.5273965,
+        "lon": 73.8568525
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Pune Metro",
+        "operator:type": "public",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1286673304,
+      "center": {
+        "lat": 18.4582676,
+        "lon": 73.8575285
+      },
+      "tags": {
+        "amenity": "parking",
+        "operator": "Bharati Hospital Car Parking",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1286673305,
+      "center": {
+        "lat": 18.4587711,
+        "lon": 73.8575795
+      },
+      "tags": {
+        "amenity": "parking",
+        "operator": "Bharati Hospital Bike Parking",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1287756945,
+      "center": {
+        "lat": 18.4938979,
+        "lon": 73.8396257
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1329298447,
+      "center": {
+        "lat": 18.4941513,
+        "lon": 73.8395012
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1334649357,
+      "center": {
+        "lat": 18.5260527,
+        "lon": 73.839343
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1334649360,
+      "center": {
+        "lat": 18.5200635,
+        "lon": 73.8380704
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1348639838,
+      "center": {
+        "lat": 18.5224691,
+        "lon": 73.8412824
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "charge": "₹२०/तास",
+        "fee": "yes",
+        "layer": "-1",
+        "parking": "underground",
+        "payment:cash": "yes",
+        "payment:upi": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1393116875,
+      "center": {
+        "lat": 18.4510825,
+        "lon": 73.8508154
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "TT Bus Parking",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1411840702,
+      "center": {
+        "lat": 18.5385835,
+        "lon": 73.8773458
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "150",
+        "capacity:disabled": "150",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1459187157,
+      "center": {
+        "lat": 18.5463375,
+        "lon": 73.907735
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1459187740,
+      "center": {
+        "lat": 18.5463453,
+        "lon": 73.9078477
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1459188171,
+      "center": {
+        "lat": 18.5439566,
+        "lon": 73.9069819
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1460249479,
+      "center": {
+        "lat": 18.5451527,
+        "lon": 73.8758776
+      },
+      "tags": {
+        "amenity": "parking",
+        "capacity": "10",
+        "capacity:disabled": "2",
+        "operator": "Kendriya Vidyalaya B.E.G",
+        "operator:type": "school"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1461804546,
+      "center": {
+        "lat": 18.5402771,
+        "lon": 73.8803125
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Royal Connaught Boat Club",
+        "operator:type": "private",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1462539998,
+      "center": {
+        "lat": 18.5534734,
+        "lon": 73.9022977
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1482938299,
+      "center": {
+        "lat": 18.5268374,
+        "lon": 73.8771042
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1488589043,
+      "center": {
+        "lat": 18.541422,
+        "lon": 73.8482723
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "covered": "roof",
+        "parking": "surface",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1531206885,
+      "center": {
+        "lat": 18.5144176,
+        "lon": 73.8795827
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 763365757,
+      "lat": 18.5896648,
+      "lon": 73.7337446,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1197094605,
+      "lat": 18.6389358,
+      "lon": 73.8012762,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7843172418,
+      "lat": 18.6477231,
+      "lon": 73.7640409,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7843172419,
+      "lat": 18.6490293,
+      "lon": 73.764611,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7843172420,
+      "lat": 18.6499169,
+      "lon": 73.7649714,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7843172421,
+      "lat": 18.6561365,
+      "lon": 73.7708547,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7843172422,
+      "lat": 18.6575295,
+      "lon": 73.7796883,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10716069983,
+      "lat": 18.5892782,
+      "lon": 73.7309543,
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10716143081,
+      "lat": 18.6000616,
+      "lon": 73.7199361,
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13408000947,
+      "lat": 18.6050254,
+      "lon": 73.7167726,
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "check_date": "2025-12-26",
+        "covered": "no",
+        "fee": "no",
+        "operator": "Embassy TechZone",
+        "operator:type": "private",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 223583747,
+      "center": {
+        "lat": 18.6415051,
+        "lon": 73.8190593
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 236675918,
+      "center": {
+        "lat": 18.6656526,
+        "lon": 73.7612416
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 242515219,
+      "center": {
+        "lat": 18.6324005,
+        "lon": 73.786645
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 260136613,
+      "center": {
+        "lat": 18.593052,
+        "lon": 73.8317382
+      },
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 359355909,
+      "center": {
+        "lat": 18.6549408,
+        "lon": 73.7696468
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "building": "yes",
+        "capacity": "20",
+        "name": "Parking1",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "parking": "underground",
+        "ref": "1234",
+        "shop": "mall",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 703373818,
+      "center": {
+        "lat": 18.5792036,
+        "lon": 73.7378592
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "building": "parking",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 742759847,
+      "center": {
+        "lat": 18.5796985,
+        "lon": 73.7387693
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 742759848,
+      "center": {
+        "lat": 18.5787517,
+        "lon": 73.7378779
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 777616843,
+      "center": {
+        "lat": 18.6412141,
+        "lon": 73.7274369
+      },
+      "tags": {
+        "access": "permissive",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Spark Cricket Ground",
+        "operator:type": "private",
+        "parking": "surface",
+        "surface": "gravel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 813965795,
+      "center": {
+        "lat": 18.6138519,
+        "lon": 73.7846785
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Dmart",
+        "operator:type": "public"
+      }
+    },
+    {
+      "type": "way",
+      "id": 814100348,
+      "center": {
+        "lat": 18.652411,
+        "lon": 73.7650181
+      },
+      "tags": {
+        "access": "permissive",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 814300704,
+      "center": {
+        "lat": 18.608951,
+        "lon": 73.7339596
+      },
+      "tags": {
+        "access": "permissive",
+        "amenity": "parking",
+        "fee": "no",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 822891086,
+      "center": {
+        "lat": 18.665886,
+        "lon": 73.7706717
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "10",
+        "capacity:disabled": "10",
+        "fee": "no",
+        "operator": "Hotel Sundaram",
+        "operator:type": "public",
+        "parking": "surface",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 822892920,
+      "center": {
+        "lat": 18.6661353,
+        "lon": 73.7704959
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "30",
+        "capacity:disabled": "30",
+        "fee": "no",
+        "operator": "Vision Mall",
+        "operator:type": "private",
+        "parking": "surface",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 901983828,
+      "center": {
+        "lat": 18.5921704,
+        "lon": 73.7813865
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 984647389,
+      "center": {
+        "lat": 18.711595,
+        "lon": 73.7981426
+      },
+      "tags": {
+        "amenity": "parking",
+        "operator": "Mahindra Parking",
+        "operator:type": "private",
+        "parking": "surface",
+        "surface": "unpaved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1084228973,
+      "center": {
+        "lat": 18.6164601,
+        "lon": 73.7669476
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1085416949,
+      "center": {
+        "lat": 18.5944874,
+        "lon": 73.7694723
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "covered": "yes",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1085938288,
+      "center": {
+        "lat": 18.5965142,
+        "lon": 73.7690084
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "surface": "paved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1087971402,
+      "center": {
+        "lat": 18.5945831,
+        "lon": 73.7685678
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "capacity": "8",
+        "covered": "no",
+        "surface": "paved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1089792206,
+      "center": {
+        "lat": 18.5946357,
+        "lon": 73.7690467
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1095323487,
+      "center": {
+        "lat": 18.5948574,
+        "lon": 73.7694421
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "covered": "yes",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1095427181,
+      "center": {
+        "lat": 18.6008782,
+        "lon": 73.7710612
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1101883125,
+      "center": {
+        "lat": 18.6225423,
+        "lon": 73.7907109
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1103988764,
+      "center": {
+        "lat": 18.592681,
+        "lon": 73.7838328
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1106498127,
+      "center": {
+        "lat": 18.598127,
+        "lon": 73.7638485
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Chirayu Hospital"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1120727228,
+      "center": {
+        "lat": 18.5945892,
+        "lon": 73.7684182
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1120727230,
+      "center": {
+        "lat": 18.5950007,
+        "lon": 73.7683834
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1122532255,
+      "center": {
+        "lat": 18.596818,
+        "lon": 73.8024556
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "operator": "Govind Garden Restaurant",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1123262298,
+      "center": {
+        "lat": 18.5933083,
+        "lon": 73.7256568
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "charge": "₹30",
+        "covered": "no",
+        "fee": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1123803574,
+      "center": {
+        "lat": 18.623773,
+        "lon": 73.7689983
+      },
+      "tags": {
+        "amenity": "parking",
+        "covered": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1123804653,
+      "center": {
+        "lat": 18.6268884,
+        "lon": 73.7748908
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1124596408,
+      "center": {
+        "lat": 18.6005159,
+        "lon": 73.7637877
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1124741079,
+      "center": {
+        "lat": 18.5961218,
+        "lon": 73.772001
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1124750420,
+      "center": {
+        "lat": 18.6005988,
+        "lon": 73.7726136
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1126014828,
+      "center": {
+        "lat": 18.6030833,
+        "lon": 73.7772145
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1126014830,
+      "center": {
+        "lat": 18.6026992,
+        "lon": 73.7776607
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1128419356,
+      "center": {
+        "lat": 18.5781501,
+        "lon": 73.7742652
+      },
+      "tags": {
+        "access": "residents",
+        "amenity": "parking",
+        "building": "yes",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135889941,
+      "center": {
+        "lat": 18.6118501,
+        "lon": 73.7777095
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135901231,
+      "center": {
+        "lat": 18.5952639,
+        "lon": 73.7668983
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135901232,
+      "center": {
+        "lat": 18.5952917,
+        "lon": 73.7676713
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1135901233,
+      "center": {
+        "lat": 18.5953061,
+        "lon": 73.7680526
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1144240962,
+      "center": {
+        "lat": 18.6010622,
+        "lon": 73.7710824
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1145504109,
+      "center": {
+        "lat": 18.6000508,
+        "lon": 73.7702318
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1149359683,
+      "center": {
+        "lat": 18.6050697,
+        "lon": 73.769896
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "layer": "-1",
+        "operator": "United mart",
+        "parking": "underground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1155177919,
+      "center": {
+        "lat": 18.596616,
+        "lon": 73.7652304
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "operator": "Kalpataru Splendour"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1155206015,
+      "center": {
+        "lat": 18.5963177,
+        "lon": 73.7639055
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1155255126,
+      "center": {
+        "lat": 18.595403,
+        "lon": 73.7874951
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "name": "Shivar Garden Parking",
+        "name:mr": "शिवार गार्डन वाहनतळ",
+        "operator": "Shivar Garden",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1155255130,
+      "center": {
+        "lat": 18.5954393,
+        "lon": 73.7872808
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "name": "Shivar Garden Parking",
+        "name:mr": "शिवार गार्डन वाहनतळ",
+        "operator": "Shivar Garden",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1157128599,
+      "center": {
+        "lat": 18.5953178,
+        "lon": 73.7669814
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1158907002,
+      "center": {
+        "lat": 18.593875,
+        "lon": 73.7639616
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Bird Valley Restaurant"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1159794650,
+      "center": {
+        "lat": 18.648369,
+        "lon": 73.7779348
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "operator": "The Majestic"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1160855487,
+      "center": {
+        "lat": 18.5992765,
+        "lon": 73.7548048
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Sayaji"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1160856726,
+      "center": {
+        "lat": 18.6002747,
+        "lon": 73.7548323
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Sayaji",
+        "operator:type": "private"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1162023782,
+      "center": {
+        "lat": 18.6122504,
+        "lon": 73.792462
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1165645636,
+      "center": {
+        "lat": 18.5890023,
+        "lon": 73.7827224
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1167374359,
+      "center": {
+        "lat": 18.5887249,
+        "lon": 73.7599659
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1169642847,
+      "center": {
+        "lat": 18.5969444,
+        "lon": 73.7691811
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "operator": "वाकड फूड कोर्ट",
+        "operator:type": "private",
+        "parking": "surface",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1171295655,
+      "center": {
+        "lat": 18.6279206,
+        "lon": 73.7555445
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1173215508,
+      "center": {
+        "lat": 18.5964113,
+        "lon": 73.7819342
+      },
+      "tags": {
+        "access": "employees",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1173215514,
+      "center": {
+        "lat": 18.5965907,
+        "lon": 73.7821771
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1174296658,
+      "center": {
+        "lat": 18.6373475,
+        "lon": 73.7976545
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1174487490,
+      "center": {
+        "lat": 18.5937259,
+        "lon": 73.7593959
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "operator": "Silver sports",
+        "operator:type": "private",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1174487492,
+      "center": {
+        "lat": 18.5938204,
+        "lon": 73.7591562
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "operator": "Silver sports",
+        "operator:type": "private",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1174487493,
+      "center": {
+        "lat": 18.5942183,
+        "lon": 73.7594643
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1174487501,
+      "center": {
+        "lat": 18.5935538,
+        "lon": 73.7591671
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "operator": "Silver sports",
+        "operator:type": "private",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181077710,
+      "center": {
+        "lat": 18.6016571,
+        "lon": 73.7909207
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "name": "Kaapse Lawns Parking",
+        "name:mr": "कापसे लॉन्स वाहनतळ",
+        "operator": "Kaapse Lawns",
+        "parking": "surface",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1182075279,
+      "center": {
+        "lat": 18.5926586,
+        "lon": 73.8001761
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1185895690,
+      "center": {
+        "lat": 18.6249767,
+        "lon": 73.8017613
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1188296478,
+      "center": {
+        "lat": 18.5860432,
+        "lon": 73.7367293
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1195571044,
+      "center": {
+        "lat": 18.5780437,
+        "lon": 73.7400153
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1197943138,
+      "center": {
+        "lat": 18.6331592,
+        "lon": 73.7868232
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1197943140,
+      "center": {
+        "lat": 18.6333018,
+        "lon": 73.7873086
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1197943142,
+      "center": {
+        "lat": 18.6328588,
+        "lon": 73.7868391
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1197943144,
+      "center": {
+        "lat": 18.6327223,
+        "lon": 73.7870117
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1197943145,
+      "center": {
+        "lat": 18.6333205,
+        "lon": 73.7874258
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1197943146,
+      "center": {
+        "lat": 18.6329386,
+        "lon": 73.7872098
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1197943149,
+      "center": {
+        "lat": 18.6328272,
+        "lon": 73.786965
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1201584697,
+      "center": {
+        "lat": 18.6558932,
+        "lon": 73.7732603
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1227575722,
+      "center": {
+        "lat": 18.6186853,
+        "lon": 73.7475506
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1237528760,
+      "center": {
+        "lat": 18.5990822,
+        "lon": 73.7444585
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1239647233,
+      "center": {
+        "lat": 18.6871649,
+        "lon": 73.7168827
+      },
+      "tags": {
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "supervised": "no",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243205422,
+      "center": {
+        "lat": 18.6125581,
+        "lon": 73.7797604
+      },
+      "tags": {
+        "access": "permissive",
+        "amenity": "parking",
+        "operator": "Sai baba autowheels",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243205423,
+      "center": {
+        "lat": 18.6125877,
+        "lon": 73.7792501
+      },
+      "tags": {
+        "access": "permissive",
+        "amenity": "parking",
+        "operator": "Sai baba autowheels",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1245460429,
+      "center": {
+        "lat": 18.6051924,
+        "lon": 73.7731185
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1248713878,
+      "center": {
+        "lat": 18.6150779,
+        "lon": 73.771428
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "supervised": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1256774550,
+      "center": {
+        "lat": 18.6680323,
+        "lon": 73.7693616
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "supervised": "yes",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1258224208,
+      "center": {
+        "lat": 18.5939411,
+        "lon": 73.7935959
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1306727252,
+      "center": {
+        "lat": 18.5936903,
+        "lon": 73.7957892
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "surface": "paved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1306727254,
+      "center": {
+        "lat": 18.593703,
+        "lon": 73.7960924
+      },
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "surface": "paved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1342110096,
+      "center": {
+        "lat": 18.6086127,
+        "lon": 73.7153398
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "building": "yes",
+        "check_date": "2025-12-26",
+        "covered": "yes",
+        "fee": "no",
+        "name": "Multilevel Parking",
+        "operator": "Embassy TechZone",
+        "operator:type": "private",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1342602553,
+      "center": {
+        "lat": 18.5892895,
+        "lon": 73.7672161
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "name": "Gazebo Parking",
+        "name:mr": "गजेबो पार्किंग",
+        "parking": "surface",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1360349494,
+      "center": {
+        "lat": 18.612617,
+        "lon": 73.7685775
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "layer": "-1",
+        "name": "sales office parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516381,
+      "center": {
+        "lat": 18.7115944,
+        "lon": 73.8025703
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516382,
+      "center": {
+        "lat": 18.7125981,
+        "lon": 73.802306
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516383,
+      "center": {
+        "lat": 18.7123073,
+        "lon": 73.8006685
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516384,
+      "center": {
+        "lat": 18.7101893,
+        "lon": 73.8002522
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516385,
+      "center": {
+        "lat": 18.709307,
+        "lon": 73.7990026
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516386,
+      "center": {
+        "lat": 18.7066781,
+        "lon": 73.8013366
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516387,
+      "center": {
+        "lat": 18.7095786,
+        "lon": 73.8026009
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516388,
+      "center": {
+        "lat": 18.7182545,
+        "lon": 73.7986464
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1369516390,
+      "center": {
+        "lat": 18.7163153,
+        "lon": 73.7978295
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1458680988,
+      "center": {
+        "lat": 18.6416272,
+        "lon": 73.7357427
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "unpaved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1460035719,
+      "center": {
+        "lat": 18.6256373,
+        "lon": 73.7930324
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1461635631,
+      "center": {
+        "lat": 18.6069919,
+        "lon": 73.716935
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "building": "yes",
+        "check_date": "2025-12-26",
+        "covered": "yes",
+        "fee": "no",
+        "name": "Multilevel Parking",
+        "operator": "Embassy TechZone",
+        "operator:type": "private",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1461635632,
+      "center": {
+        "lat": 18.6049119,
+        "lon": 73.7158206
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "building": "yes",
+        "check_date": "2025-12-26",
+        "covered": "yes",
+        "fee": "no",
+        "name": "Multilevel Parking",
+        "operator": "Embassy TechZone",
+        "operator:type": "private",
+        "parking": "multi-storey"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1463067207,
+      "center": {
+        "lat": 18.6402868,
+        "lon": 73.816329
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1463067211,
+      "center": {
+        "lat": 18.6475044,
+        "lon": 73.809365
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1481947671,
+      "center": {
+        "lat": 18.5750304,
+        "lon": 73.7688304
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "unpaved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1488587283,
+      "center": {
+        "lat": 18.7070453,
+        "lon": 73.803763
+      },
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1489947232,
+      "center": {
+        "lat": 18.589537,
+        "lon": 73.7588727
+      },
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1506762231,
+      "center": {
+        "lat": 18.5948163,
+        "lon": 73.7683996
+      },
+      "tags": {
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1506763262,
+      "center": {
+        "lat": 18.5946226,
+        "lon": 73.7689692
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1506768326,
+      "center": {
+        "lat": 18.6084468,
+        "lon": 73.7521976
+      },
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "charge": "INR 30",
+        "fee": "yes",
+        "layer": "-1",
+        "parking": "underground",
+        "payment:cash": "yes",
+        "payment:upi": "yes"
+      }
+    }
+  ]
+}

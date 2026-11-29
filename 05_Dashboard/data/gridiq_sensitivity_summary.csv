@@ -1,6 +1,0 @@
-spatial_unit_id,scenarios_tested,average_rank,best_rank,worst_rank,average_score,times_in_top10,top10_stability_pct
-PUNE_02,7,1.0,1,1,80.52126200274348,7,100.0
-PUNE_05,7,2.0,2,2,76.38655951549033,7,100.0
-PUNE_07,7,4.0,4,4,58.7095271372001,7,100.0
-PUNE_03,7,5.0,5,5,54.56492481300308,7,100.0
-PCMC_54,7,14.428571428571429,14,15,35.34377669073686,0,0.0

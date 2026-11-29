@@ -1,6 +1,0 @@
-priority,spatial_unit_id,area,zone_name,opportunity_score,dc_station_count,commercial_raw,accessibility_raw,recommended_strategy
-1,PUNE_02,Pune,Admin Ward 02 Ghole Road,80.52126200274348,0.0,37.400000000000006,333.9,Primary site investigation
-2,PUNE_05,Pune,Admin Ward 05 Dhole Patil Rd,76.38655951549033,0.0,38.7,287.65,Primary site investigation
-3,PUNE_07,Pune,Admin Ward 07 Nagar Road,58.7095271372001,0.0,23.4,199.1,Secondary expansion candidate
-4,PUNE_03,Pune,Admin Ward 03 Kothrud Karveroad,54.564924813003074,0.0,21.1,171.6,Secondary expansion candidate
-5,PCMC_54,PCMC,PCMC_54,35.34377669073686,0.0,7.800000000000001,57.85,PCMC priority candidate

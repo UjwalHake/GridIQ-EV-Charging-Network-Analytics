@@ -1,493 +1,97 @@
-# GridIQ — EV Charging Network Optimization
+# GridIQ — Pune EV Charging Site Screening
 
-> A geospatial data analytics and decision-support system for identifying priority areas for EV DC fast-charging expansion across Pune and PCMC.
+> **60-Second Summary:** GridIQ helps charge-point operators, commercial property owners, fleet operators, real-estate developers, and municipal planners decide **which parts of Pune to investigate first** for installing EV fast chargers—and shows the evidence and honest limits behind every rank. It screens all **58 Pune electoral wards (2022 PMC boundaries, 506.9 sq km)** using three density-normalised open datasets: commercial venue density (`40%`), clipped major-road length density (`35%`), and a 3 km distance-decay fast-charger gap over verified `>=50 kW` stations (`25%`). **PCMC is excluded from scoring** and included strictly as **3 km border-context competition** for adjacent Pune wards such as Baner and Aundh. Density normalisation removes large-ward size bias (score vs. ward area $r = -0.51$) and uncovers Pune's central commercial deficit: **`W16` (Fergusson College–Erandwane)**, **`W17` (Shaniwar Peth–Navi Peth)**, **`W20` (Pune Station)**, **`W19` (Rasta Peth)**, and **`W10` (Shivajinagar)** rank top 5 across both wards and an independent 423-cell equal-area hexagon grid. GridIQ is a **screening tool**—it shortlists wards for field audits rather than predicting demand, revenue, or ROI.
 
-## 🚀 Live Dashboard
-
-**[Open the Interactive GridIQ Dashboard](https://gridiq-ev-charging.streamlit.app/)**
-
-GridIQ is a geospatial decision-support system for identifying and prioritizing areas for EV DC fast-charging expansion across Pune and PCMC.
-
-### Key Result
-
-**81 spatial units analyzed → 1,846 commercial POIs → 6,531 major-road records → 18 unique operational DC stations → 7 sensitivity scenarios**
-
-The model combines:
-
-- Commercial Activity — 40%
-- Road Accessibility — 35%
-- Existing Supply Gap — 25%
-
-The resulting opportunity score identifies **where detailed site investigation should begin**, rather than automatically determining where a charger should be built.
+**Live Dashboard:** [gridiq-ev-charging.streamlit.app](https://gridiq-ev-charging.streamlit.app/)
 
 ---
 
-## Overview
+## Decision, Clients & Deliverables
 
-GridIQ addresses a practical infrastructure planning question:
-
-**Where should an EV charging network investigate its next expansion opportunities?**
-
-The project combines:
-
-- Commercial activity
-- Major-road accessibility
-- Existing DC charging infrastructure
-- Broader EV registration context
-
-to create a transparent opportunity score for **81 spatial units across Pune and PCMC**.
-
-The output is not intended to predict exact charging demand or automatically approve a charging station. Instead, GridIQ produces a **prioritized shortlist for detailed site investigation**.
+- **Clients:** Charge-point operators (CPOs), mall/hotel/office owners, fleet operators, real-estate developers, and municipal planners.
+- **Core Decision:** *"In which parts of Pune should we investigate installing chargers first, and why?"*
+- **Deliverables:**
+  1. **Top-5 Shortlist** with a computed *"why"* line and *"what to verify on site"* checklist per ward.
+  2. **Area Report Card** (for any of the 58 wards in the [3-view Streamlit dashboard](https://gridiq-ev-charging.streamlit.app/)) showing opportunity score, driver densities, supply status, Monte Carlo robustness, and on-site checks.
 
 ---
 
-## Business Problem
+## Method & Upgrades Over Legacy Baseline
 
-EV adoption creates a growing need for accessible and strategically located charging infrastructure.
+Each ward $i \in \{W01, \dots, W58\}$ is scored on a $0\text{–}100$ composite index using min-max normalised densities:
 
-However, deciding where to expand a charging network involves multiple factors:
-
-- Where is commercial activity concentrated?
-- Which areas have strong road accessibility?
-- Where is existing DC charging supply limited?
-- Which candidate areas remain strong when model assumptions change?
-
-GridIQ brings these signals together into a structured analytical framework.
+1. **Commercial Activity Density (`40%`):** Weighted count of deduplicated OpenStreetMap POIs inside the ward divided by ward area ($\text{km}^2$): `office` (`0.30`), `mall` (`0.30`), `hotel` (`0.20`), and combined food & beverage (`restaurant` + `cafe` + `fast_food`, `0.20`).
+2. **Road Accessibility Density (`35%`):** Major OSM roads (`motorway`/`trunk` `1.00`, `primary` `0.85`, `secondary` `0.70`, `tertiary` `0.50`) clipped to each ward polygon in UTM Zone 43N (`EPSG:32643`), summed by weighted km, and divided by ward area ($\text{km}^2$). Replacing the legacy way-count proxy removes segment-splitting bias and reduces commercial-vs-road correlation from $r=0.86$ down to $r=0.42$.
+3. **Competitive Supply Gap (`25%`):** Cross-checks Open Charge Map (18 DC stations) with OpenStreetMap `amenity=charging_station` (37 elements; two-wheeler/private points excluded, deduplicated at `150 m`), yielding **40 unique car stations** (**4 verified `>=50 kW`** across Pune + PCMC border). Supply is modelled as a **3 km centroid linear distance-decay kW pool**, inverted into a gap score (`100 - min_max(catchment_fast_kw)`).
 
 ---
 
-## Objective
+## Key Results & Robustness
 
-The primary objective was to:
+### Top-5 Screening Shortlist (`gridiq_final_recommendations.csv`)
 
-> **Identify and rank spatial areas where additional EV DC charging infrastructure should be investigated first.**
+| Rank | Ward ID & Name | Score | Area ($\text{km}^2$) | 3 km Fast kW | MC Rank Range (1,000 runs) | MC Top-10 % | Top-10 Hex Hits | What to Verify on Site |
+|---:|---|---:|---:|---:|---:|---:|---:|---|
+| **1** | `W16` Fergusson College - Erandwane | 89.9 | 5.81 | 0.0 | #1–#10 | 100.0% | 2 | Audit nearby OSM stations (`10.7 kW` all-car proxy), parking leases & MSEDCL transformer headroom |
+| **2** | `W17` Shaniwar peth - Navi Peth | 84.4 | 2.28 | 0.0 | #2–#10 | 100.0% | 1 | Audit nearby station power ratings, parking leases & MSEDCL transformer headroom |
+| **3** | `W20` Pune Station - Matoshri Ramabai Rd | 73.0 | 4.17 | 0.0 | #3–#14 | 86.4% | 1 | Confirm commercial parking leases, MSEDCL headroom & weight sensitivity |
+| **4** | `W19` Rasta Peth - Stadium | 70.0 | 1.03 | 0.0 | #1–#11 | 99.8% | 1 | Confirm compact sub-ward parking leases & MSEDCL LT/HT headroom |
+| **5** | `W10` Shivajinagar Gaothan - Sangamwadi | 67.5 | 7.40 | 0.0 | #4–#14 | 94.6% | 2 | Audit nearby OSM stations, commercial bay leases & MSEDCL headroom |
 
-Secondary objectives:
+### Why Ranks Shifted (`gridiq_phase_comparison.csv`)
 
-1. Build a reproducible spatial-analysis pipeline.
-2. Combine multiple public datasets into a common spatial framework.
-3. Create a transparent opportunity-scoring model.
-4. Test whether priority rankings are robust to changes in model weights.
-5. Translate analytical results into business recommendations.
-6. Present the results through an interactive decision-support dashboard.
-
----
-
-# Study Area
-
-The analysis covers the Pune metropolitan region represented through:
-
-| Area      | Spatial Units |
-| --------- | ------------: |
-| Pune      |            15 |
-| PCMC      |            66 |
-| **Total** |        **81** |
-
-All spatial data was standardized to:
-
-**EPSG:4326**
+- **Size bias eliminated:** Score vs. ward area correlation is $r = -0.51$ on electoral wards and $r = 0.02$ on 423 equal-area hexagons (~1.20 $\text{km}^2$ each). Large outer `W14 Pashan - Bawdhan` (`19.15 km²`) drops from **#6 → #36** once raw counts are divided by area.
+- **Border spillover & OSM cross-check matter:** `W12 Aundh - Balewadi` drops from **#1 → #18** (and **#26** when including unverified-kW OSM car stations) because 3 km catchment captures `Crystal Kia (75 kW)` in Baner and PCMC border station `Garve Hyundai (60 kW)`, plus 5 unverified-kW OSM car stations inside Aundh. `W02 Tingrenagar` drops **#32 → #57** after OSM revealed a `60 kW` charger missed by OCM.
+- **Cross-method agreement:** Under **1,000 Dirichlet Monte Carlo draws**, **36 wide weight scenarios (10%–80%)**, **percentile-rank scaling**, and **OLS-decorrelated road scores**, at least **4 of 5** Top-5 wards persist; the 5 shortlisted wards contain **7 of the top 10 equal-area hexagon hotspots**.
 
 ---
 
-# Data
+## Honest Limits
 
-## 1. Commercial POIs
-
-Commercial activity was represented using OpenStreetMap points of interest.
-
-| Category    |   Records |
-| ----------- | --------: |
-| Restaurants |     1,015 |
-| Offices     |       590 |
-| Hotels      |       172 |
-| Malls       |        69 |
-| **Total**   | **1,846** |
-
-These categories were used as proxies for areas that can generate trip activity and potential charging demand.
+- **No ward-level EV demand telemetry:** Vahan MH12 registrations (`4,512` pure EVs) exist only at the city/RTO level and are excluded from scoring; OSM commercial density serves strictly as a demand proxy.
+- **Unverified OSM charger power ratings:** Only 4 of 40 pooled OCM+OSM car stations have verified `>=50 kW` ratings. Treating all non-scooter OSM stations with a `22 kW` proxy leaves the Top 5 unchanged (`enriched_supply_rank`), but real power output and charger uptime must be verified in the field.
+- **Euclidean catchment & static snapshots:** The 3 km decay uses straight-line centroid distance in `EPSG:32643`, not routed driving time. Compact wards (`~1 km²`, e.g. `W27 Kasewadi`, MC range `#1–#25`) are sensitive to arterial road-density weighting.
+- **Parking data omitted:** `parking_raw.json` covers only 61 points across 17/58 Pune wards and is excluded as too sparse to score fairly.
 
 ---
 
-## 2. Major Roads
+## Data Sources & Attribution
 
-A total of:
-
-**6,531 major road records**
-
-were processed.
-
-Road classes included:
-
-- Motorway
-- Trunk
-- Primary
-- Secondary
-- Tertiary
-
-Road accessibility was used as a proxy for how easily a charging location could serve surrounding movement.
+| Dataset | Source | Coverage | License |
+|---|---|---|---|
+| Pune Electoral Wards (2022) | DataMeet / PMC Gazette | 58 wards (`506.91 sq km`) | CC BY-SA 2.5 India |
+| PCMC Wards (Border Context Only) | PCMC GeoJSON | Border distance check only (unscored) | Open civic boundary data |
+| Commercial POIs & Major Roads | OpenStreetMap (Overpass API) | 2,741 unique POIs (`1,790` inside Pune); `1,041.95 km` clipped roads | © OpenStreetMap contributors ([ODbL](https://opendatacommons.org/licenses/odbl/)) |
+| Charging Stations | Open Charge Map + OSM `amenity=charging_station` | 18 OCM DC + 22 deduplicated OSM car points (`4` verified `>=50 kW`) | CC BY-SA 4.0 (OCM) / ODbL (OSM) |
 
 ---
 
-## 3. Existing DC Charging Infrastructure
+## Quickstart (One Command to Reproduce Everything)
 
-The final model contains:
+Requires **Python 3.13** (pinned in `.python-version` and `pyproject.toml`):
 
-The cleaned charging dataset contains 18 unique operational DC charging stations. Of these, 14 were spatially assigned to the 81 study units and incorporated into the opportunity scoring model.
+```bash
+pip install -r requirements-dev.txt
 
-Existing supply is incorporated into the opportunity model so that highly active areas with existing charging infrastructure are not automatically treated as expansion priorities.
+# 1. Regenerate all 10 CSV outputs deterministically from 02_Data/Raw/
+python3 run_pipeline.py
 
----
+# 2. Run linter and full test suite (12 automated checks incl. exact CSV reproducibility & AppTest)
+ruff check gridiq tests run_pipeline.py 05_Dashboard/app.py
+pytest -v
 
-## 4. EV Registration Context
-
-### EV Registration Context
-
-EV registration data is retained as broader demand context.
-
-The available values are aggregated at the RTO level:
-
-- MH12 — Pune: 4,512
-- MH14 — PCMC: 2,317
-
-Because these values are not available at the individual spatial-unit level, they are **not included as a weighted component of the final opportunity score**.
-
-This prevents the same Pune/PCMC-level demand value from being incorrectly treated as differentiated ward-level demand.
-
-### Important limitation
-
-The available registration data is not available at individual ward level.
-
-Therefore, GridIQ **does not claim to estimate ward-level EV demand**.
-
-EV registrations are used as contextual evidence rather than a direct spatial demand variable.
-
----
-
-# Analytical Methodology
-
-GridIQ follows a reproducible geospatial analytics workflow that converts multiple datasets into a transparent spatial opportunity score and business-priority recommendations.
-
-## 1. Define the Business Decision
-
-The analysis begins with the decision question:
-
-> **Where should an EV charging network investigate its next DC fast-charging expansion opportunities across Pune and PCMC?**
-
-The objective is not to predict exact charging demand or automatically select construction sites.
-
-Instead, GridIQ identifies **priority areas for further site-level investigation**.
-
----
-
-## 2. Establish the Spatial Framework
-
-The study area is divided into **81 administrative spatial units**:
-
-| Area      | Spatial Units |
-| --------- | ------------: |
-| Pune      |            15 |
-| PCMC      |            66 |
-| **Total** |        **81** |
-
-All datasets are standardized to a common spatial reference system before analysis.
-
-This allows commercial activity, road accessibility and existing charging infrastructure to be compared at the same geographic level.
-
----
-
-## 3. Prepare the Data
-
-GridIQ integrates multiple datasets representing different aspects of charging-site opportunity.
-
-### Commercial Activity
-
-**1,846 commercial POIs** were processed across:
-
-- Restaurants
-- Offices
-- Hotels
-- Malls
-
-These categories are used as a proxy for commercial activity and potential trip-generating locations.
-
-### Road Accessibility
-
-**6,531 major-road records** were processed across:
-
-- Motorway
-- Trunk
-- Primary
-- Secondary
-- Tertiary
-
-These are used as a proxy for relative road accessibility.
-
-### Existing Charging Infrastructure
-
-The cleaned charging dataset contains:
-
-- **19 charging records**
-- **18 unique operational DC stations**
-- **14 stations spatially assigned to study units**
-
-The opportunity model counts unique charging stations rather than individual connector records.
-
-### EV Registration Context
-
-EV registration data is retained as broader demand context.
-
-The available values are aggregated at the RTO level:
-
-| RTO         | EV registrations |
-| ----------- | ---------------: |
-| MH12 — Pune |            4,512 |
-| MH14 — PCMC |            2,317 |
-
-Because these values are not available at the individual spatial-unit level, they are **not included as a weighted component of the final opportunity score**.
-
-This prevents a Pune/PCMC-level demand value from being incorrectly treated as differentiated ward-level demand.
-
----
-
-## 4. Data Quality & Spatial Validation
-
-Before scoring, the datasets undergo validation to reduce spatial and data-quality errors.
-
-Key checks include:
-
-- Coordinate reference system consistency
-- Geometry validity
-- Duplicate records
-- Spatial-unit coverage
-- POI-to-ward assignment
-- Charging-station spatial assignment
-- Boundary and outside-area diagnostics
-
-POIs are spatially joined to the study units and duplicate POIs are removed using their OpenStreetMap type and ID.
-
-Charging infrastructure is assigned spatially and counted using unique `station_id` values.
-
----
-
-## 5. Commercial Activity Score
-
-Commercial activity is constructed from four POI categories.
-
-| Category    | Internal Weight |
-| ----------- | --------------: |
-| Offices     |             30% |
-| Malls       |             30% |
-| Hotels      |             20% |
-| Restaurants |             20% |
-
-The weighted commercial activity value is calculated for each spatial unit:
-
-```text
-Commercial Raw
-=
-Office Count × 0.30
-+
-Mall Count × 0.30
-+
-Hotel Count × 0.20
-+
-Restaurant Count × 0.20
+# 3. Launch the 3-view client dashboard
+streamlit run 05_Dashboard/app.py
 ```
 
----
-
-## 6. Road Accessibility Score
-
-Major roads are assigned weights according to road hierarchy:
-
-| Road Type | Weight |
-| --- | ---: |
-| Motorway | 1.00 |
-| Trunk | 1.00 |
-| Primary | 0.85 |
-| Secondary | 0.70 |
-| Tertiary | 0.50 |
-
-For each road segment, its midpoint is used to assign the segment to a spatial unit.
-
-The weighted road contributions are then summed within each spatial unit:
+### Repository Structure
 
 ```text
-Accessibility Raw
-=
-Sum of weighted road contributions
+├── gridiq/                # Config, data loading, spatial units (wards + hex grid), scoring, robustness, report cards
+├── tests/                 # Geometry, non-size-bias, catchment, Monte Carlo, reproducibility, and Streamlit AppTest checks
+├── run_pipeline.py        # Single command to regenerate 02_Data/Processed/*.csv from 02_Data/Raw/
+├── 05_Dashboard/app.py    # 3-view Streamlit dashboard (The Answer, The Evidence + Area Report Card, Method & Limits)
+├── 02_Data/               # Raw OpenStreetMap/OCM/DataMeet snapshots and reproducible processed CSVs
+├── portfolio/             # Separated personal portfolio website & Google certificate
+└── .github/workflows/     # CI workflow running ruff lint + pytest on Python 3.13
 ```
-
-The resulting accessibility value is min-max normalized to a 0–100 scale.
-
-This represents a road-accessibility proxy, not actual traffic volume, travel time or vehicle flow.
-
----
-
-## 7. Existing Supply & Supply Gap
-
-Existing DC charging stations are counted by spatial unit using unique `station_id` values.
-
-The station count is min-max normalized:
-
-```text
-Normalized Supply Score
-=
-(Station Count − Minimum Station Count)
-/
-(Maximum Station Count − Minimum Station Count)
-× 100
-```
-
-Because higher existing supply reduces the need for additional capacity, the score is inverted:
-
-```text
-Supply Gap Score
-=
-100 − Normalized Supply Score
-```
-
-Therefore:
-
-- Fewer existing stations → higher supply-gap score
-- More existing stations → lower supply-gap score
-
----
-
-## 8. Normalize the Model Components
-
-Commercial activity, accessibility and supply gap are placed on the same 0–100 scale using min-max normalization.
-
-The general normalization method is:
-
-```text
-Normalized Score
-=
-(Value − Minimum)
-/
-(Maximum − Minimum)
-× 100
-```
-
-This allows the three components to be combined without one variable dominating solely because of its original numerical scale.
-
----
-
-## 9. Calculate the Opportunity Score
-
-The final GridIQ opportunity score combines three spatially differentiated components:
-
-| Component | Final Weight |
-| --- | ---: |
-| Commercial Activity | 40% |
-| Road Accessibility | 35% |
-| Supply Gap | 25% |
-
-The final formula is:
-
-```text
-Opportunity Score
-=
-Commercial Score × 0.40
-+
-Accessibility Score × 0.35
-+
-Supply Gap Score × 0.25
-```
-
-The resulting score represents relative opportunity across the study units.
-
-A higher score means an area deserves greater consideration for further investigation.
-
-It does not represent predicted charging demand, revenue, ROI or guaranteed site feasibility.
-
----
-
-## 10. Rank the Spatial Units
-
-The 81 spatial units are ranked from highest to lowest according to their opportunity score.
-
-This produces the complete analytical ranking used for subsequent sensitivity analysis and business prioritization.
-
----
-
-## 11. Sensitivity Analysis
-
-A weighted scoring model can be sensitive to assumptions about the relative importance of its components.
-
-GridIQ therefore tests 7 alternative weighting scenarios.
-
-The purpose is to answer:
-
-> Do the leading opportunities remain strong when the relative importance of the model components changes?
-
-For each scenario, GridIQ evaluates:
-
-- Scenario rank
-- Average rank
-- Best rank
-- Worst rank
-- Top-10 appearances
-- Top-10 stability percentage
-
----
-
-## 12. Identify Robust Opportunities
-
-Sensitivity results are used to distinguish between:
-
-- **Robust opportunities**: Areas that remain highly ranked across the tested scenarios.
-- **Sensitive opportunities**: Areas whose rankings change substantially when model assumptions change.
-
-Examples of highly stable candidates include:
-
-| Spatial Unit | Top-10 Stability |
-| --- | ---: |
-| PUNE_02 — Ghole Road | 7/7 |
-| PUNE_05 — Dhole Patil Road | 7/7 |
-| PUNE_07 — Nagar Road | 7/7 |
-| PUNE_03 — Kothrud Karveroad | 7/7 |
-
-This provides additional confidence that the leading recommendations are not dependent on a single weighting configuration.
-
----
-
-## 13. Translate Analysis into Business Recommendations
-
-The final analytical results are converted into business-priority categories.
-
-- **Primary Site Investigation**: High opportunity score combined with strong supporting signals and robust ranking.
-- **Secondary Expansion Candidate**: Promising opportunity that warrants further investigation.
-- **Existing High-Activity Zone**: Strong underlying activity but meaningful existing charging supply requires utilization assessment before additional capacity is considered.
-- **PCMC Relative Priority**: The highest-ranked PCMC candidate within the current model, even if it does not qualify as a robust overall top-10 opportunity.
-
----
-
-## 14. Final Decision Framework
-
-GridIQ represents the screening stage of a larger infrastructure-planning process.
-
-```text
-Opportunity Score
-        ↓
-Priority Area
-        ↓
-Detailed Site Investigation
-        ↓
-Traffic Analysis
-        ↓
-Land / Parking Availability
-        ↓
-Electrical Grid Feasibility
-        ↓
-Utilization & Competition Analysis
-        ↓
-Financial Feasibility
-        ↓
-Final Site Selection
-```
-
----
-
-Therefore:
-
-GridIQ identifies where investigation should begin; it does not replace site-level engineering, operational or financial feasibility analysis.

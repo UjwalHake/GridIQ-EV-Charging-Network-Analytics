@@ -1,0 +1,59 @@
+spatial_unit_id,ward_num,ward_name,centroid_lat,centroid_lon,area_sqkm
+W01,1,Dhanori - Vishrantwadi,18.595602,73.886948,13.0639
+W02,2,Tingrenagar - Sanjay Park,18.574891,73.898426,6.0485
+W03,3,Lohegaon - Vimannagar,18.594602,73.932901,31.7369
+W04,4,East Kharadi - Wagholi,18.578525,73.975862,35.5646
+W05,5,West Kharadi - Vadgaon Sheri,18.551055,73.934293,4.0911
+W06,6,Vadgaon Sheri - Ramwadi,18.55,73.92127,3.3591
+W07,7,Kalyaninagar - Nagpur Chawl,18.552048,73.903112,6.8928
+W08,8,Kalas - Phulenagar,18.564224,73.879717,4.032
+W09,9,Yerwada,18.547942,73.883349,1.1509
+W10,10,Shivajinagar Gaothan - Sangamwadi,18.536532,73.852831,7.4014
+W11,11,Bopodi - Savitribai Phule Pune University,18.557273,73.828999,7.1048
+W12,12,Aundh - Balewadi,18.563866,73.792818,12.2337
+W13,13,Baner - Sus - Mahalunge,18.555923,73.761247,20.8185
+W14,14,Pashan - Bawdhan,18.52987,73.778618,19.1546
+W15,15,Gokhalenagar - Vadarwadi,18.531647,73.821059,4.7816
+W16,16,Fergusson College - Erandwane,18.51099,73.833454,5.8059
+W17,17,Shaniwar peth - Navi Peth,18.511479,73.847171,2.2781
+W18,18,Shaniwarwada - Kasba Peth,18.51937,73.859163,1.0968
+W19,19,Chhatrapati Shivaji Maharaj Stadium - Rasta peth,18.521586,73.865565,1.0325
+W20,20,Pune Station -Matoshri Ramabai Ambedkar Road,18.529897,73.872509,4.1719
+W21,21,Koregaon park - Mundhwa,18.532348,73.905171,8.3259
+W22,22,Manjari Bk. - Shewalwadi,18.50803,73.973445,31.3161
+W23,23,Sadesataranali - Aakashwani,18.514087,73.945839,7.1618
+W24,24,Magarpatta - Sadhana Vidyalaya,18.513716,73.927824,5.2955
+W25,25,Hadapsar Gaothan - Satavwadi,18.497574,73.936917,1.8463
+W26,26,Wanwadi Gaothan - Vaiduwadi,18.506749,73.909696,4.558
+W27,27,Kasewadi - Lohiyanagar,18.506198,73.87091,0.9434
+W28,28,Mahatma Phule Smarak –Bhavani Peth,18.510385,73.864207,0.8177
+W29,29,Ghorpade peth Udyan - Mahatma Phule Mandai,18.506488,73.858595,1.2473
+W30,30,Jai Bhavaninagar - Kelewadi,18.516699,73.815735,3.0956
+W31,31,Kothrud Gaothan - Shivtirthnagar,18.505387,73.806392,1.8426
+W32,32,Bhusari colony - Bavdhan Khurd,18.512113,73.792354,4.554
+W33,33,Ideal colony - Mahatma Society,18.499903,73.791361,8.6032
+W34,34,Warje - Kondhave Dhavde,18.468219,73.763759,27.9468
+W35,35,Ramnagar - Uttamnagar Shivane,18.471869,73.793905,4.6804
+W36,36,Karvenagar,18.485974,73.815532,2.6271
+W37,37,Janata Vasahat - Dattawadi,18.496854,73.840505,1.8138
+W38,38,Shivdarshan - Padmavati,18.491437,73.853468,2.7423
+W39,39,Market yard - Maharshinagar,18.490571,73.864388,2.7042
+W40,40,Bibvewadi - Gangadham,18.483838,73.875632,4.9426
+W41,41,Kondhva Kh - Mithanagar,18.471662,73.883914,1.9532
+W42,42,Ramtekadi - Sayyadnagar,18.481913,73.913222,8.0736
+W43,43,Wanawadi - Kausar Baug,18.483932,73.901093,4.1534
+W44,44,Kale Boratenagar - Sasanenagar,18.487454,73.939045,3.5046
+W45,45,Fursungi,18.477775,73.95777,6.5052
+W46,46,Mohammad wadi - Uruli Devachi,18.446058,73.938954,44.5728
+W47,47,Kondhva Bk - Yewalewadi,18.438736,73.893916,17.1983
+W48,48,Upper Super Indiranagar,18.466658,73.870648,1.5019
+W49,49,Balajinagar - Shankar Maharaj Math,18.471997,73.859983,1.4924
+W50,50,Sahakarnagar - Taljai,18.481051,73.84796,2.8637
+W51,51,Vadgaon Bk - Manikbaug,18.472572,73.831946,6.0713
+W52,52,Nanded City - Sun City,18.469943,73.810867,6.2265
+W53,53,Khadakwasla - Narhe,18.425871,73.792826,28.8544
+W54,54,Dhayari - Ambegaon,18.426023,73.827494,26.2487
+W55,55,Dhankawadi - Ambegaon Pathar,18.459091,73.835962,3.537
+W56,56,Chaitanyanagar - Bharati Vidyapeeth,18.458495,73.853483,1.9895
+W57,57,Sukhsagarnagar - Rajiv Gandhinagar,18.450898,73.867665,2.864
+W58,58,Katraj - Gokulnagar,18.423362,73.865644,20.4105

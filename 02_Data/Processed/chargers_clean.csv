@@ -1,20 +1,20 @@
 station_id,station_name,latitude,longitude,operator,usage_type,station_status,connection_status,connector_type,power_kw,level,fast_charge_capable,current_type,quantity
-485112,Nanded City,18.45952286506575,73.78559864482418,Chargezone (India),Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,1
-481493,Balewadi Charge Park,18.57893575826883,73.76250206523362,GO EC (IN),Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-481489,Hotel Sayaji Wakad,18.599090985407713,73.75190356008125,Tata Power,Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-481492,Gaurav Icon Tower,18.59629964353062,73.75599935970514,Chargezone (India),Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-481491,MG Motor B.U. Bhandari Showroom,18.599012307937844,73.75415702984328,Statiq (IN),Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-481488,Garve Hyundai,18.59991835206595,73.7537161148497,Chargezone (India),Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,1
-481488,Garve Hyundai,18.59991835206595,73.7537161148497,Chargezone (India),Public,Operational,Operational,Unknown,60,Level 3:  High (Over 40kW),True,DC,1
-480935,Shell Tathawade,18.61358685499954,73.74883334321919,Shell Recharge (IN),Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,3
-480930,E Fill Electric Charging Station,18.65176177650684,73.73354791594272,JIO BP Pulse (India),Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-480932,Sai Darbar Hotel,18.623896266954958,73.74563734187849,Tata Power,Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-480933,Tata Motors Tathawade,18.623488205362765,73.74548104644525,Tata Power,Public,Operational,Operational,CCS (Type 2),25,Level 3:  High (Over 40kW),True,DC,1
-480934,"Burger King, Tathawade",18.61652961025573,73.74773834178781,Tata Power,Public,Operational,Operational,CCS (Type 2),25,Level 3:  High (Over 40kW),True,DC,2
-480931,"Life Republic, Hingewadi",18.62469386315059,73.71614384492979,Tata Power,Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-481496,"Crystal Kia, Baner",18.557345771328887,73.77053982274862,Tata Power,Public,Operational,Operational,CCS (Type 2),75,Level 3:  High (Over 40kW),True,DC,2
-481497,B4S Baner,18.5534199309817,73.77066239419024,JIO BP Pulse (India),Public - Membership Required,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-481498,Shell Recharge Sus Road,18.551668484658936,73.76101557363096,Shell Recharge (IN),Public - Membership Required,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-481494,Amar Business Zone,18.56414082731241,73.77645742740673,JIO BP Pulse (India),Public,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-481495,Aditya School,18.56124353052958,73.7812056950576,Zeon Charging,Public - Membership Required,Operational,Operational,CCS (Type 2),30,Level 3:  High (Over 40kW),True,DC,2
-485113,Panchjanya Automobiles,18.482695102792377,73.80274365086417,Tata Power,Public,Operational,Operational,CCS (Type 2),60,Level 3:  High (Over 40kW),True,DC,1
+480930,E Fill Electric Charging Station,18.65176177650684,73.73354791594272,JIO BP Pulse (India),Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+480931,"Life Republic, Hingewadi",18.62469386315059,73.71614384492979,Tata Power,Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+480932,Sai Darbar Hotel,18.623896266954958,73.74563734187849,Tata Power,Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+480933,Tata Motors Tathawade,18.623488205362765,73.74548104644525,Tata Power,Public,Operational,Operational,CCS (Type 2),25.0,Level 3:  High (Over 40kW),True,DC,1
+480934,"Burger King, Tathawade",18.61652961025573,73.74773834178781,Tata Power,Public,Operational,Operational,CCS (Type 2),25.0,Level 3:  High (Over 40kW),True,DC,2
+480935,Shell Tathawade,18.61358685499954,73.74883334321919,Shell Recharge (IN),Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,3
+481488,Garve Hyundai,18.59991835206595,73.7537161148497,Chargezone (India),Public,Operational,Operational,Unknown,60.0,Level 3:  High (Over 40kW),True,DC,1
+481488,Garve Hyundai,18.59991835206595,73.7537161148497,Chargezone (India),Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,1
+481489,Hotel Sayaji Wakad,18.599090985407713,73.75190356008125,Tata Power,Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+481491,MG Motor B.U. Bhandari Showroom,18.599012307937844,73.75415702984328,Statiq (IN),Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+481492,Gaurav Icon Tower,18.59629964353062,73.75599935970514,Chargezone (India),Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+481493,Balewadi Charge Park,18.57893575826883,73.76250206523362,GO EC (IN),Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+481494,Amar Business Zone,18.56414082731241,73.77645742740673,JIO BP Pulse (India),Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+481495,Aditya School,18.56124353052958,73.7812056950576,Zeon Charging,Public - Membership Required,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+481496,"Crystal Kia, Baner",18.557345771328887,73.77053982274862,Tata Power,Public,Operational,Operational,CCS (Type 2),75.0,Level 3:  High (Over 40kW),True,DC,2
+481497,B4S Baner,18.5534199309817,73.77066239419024,JIO BP Pulse (India),Public - Membership Required,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+481498,Shell Recharge Sus Road,18.551668484658936,73.76101557363096,Shell Recharge (IN),Public - Membership Required,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,2
+485112,Nanded City,18.45952286506575,73.78559864482418,Chargezone (India),Public,Operational,Operational,CCS (Type 2),30.0,Level 3:  High (Over 40kW),True,DC,1
+485113,Panchjanya Automobiles,18.482695102792377,73.80274365086417,Tata Power,Public,Operational,Operational,CCS (Type 2),60.0,Level 3:  High (Over 40kW),True,DC,1

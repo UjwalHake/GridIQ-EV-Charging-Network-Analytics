@@ -1,0 +1,19 @@
+[project]
+name = "gridiq"
+version = "0.1.0"
+description = "Pune-only EV fast-charging site-screening pipeline and decision-support dashboard"
+requires-python = ">=3.13,<3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+exclude = ["08_Presentation"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
