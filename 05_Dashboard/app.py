@@ -1,17 +1,16 @@
 """
-GridIQ — Pune EV Charging Network Screening Dashboard (3-View App)
-==================================================================
-Helps organisations planning EV charging installations in Pune decide which
-electoral wards to investigate first, backed by computed spatial evidence
-and explicit model limits.
+GridIQ — Pune EV Charging Screening Website (Editorial Bento Grid)
+=================================================================
+A minimal, student-built spatial screening tool answering one question:
+"In which parts of Pune should we look at installing EV fast chargers first, and why?"
 """
 
+import html
 import json
 from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import pydeck as pdk
 import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -25,62 +24,294 @@ BOUNDARY_FILE = (
 )
 
 st.set_page_config(
-    page_title="GridIQ | Pune EV Charging Screening",
-    page_icon="⚡",
+    page_title="GridIQ — Pune EV Charger Screening",
+    page_icon="G",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
     html, body, [class*="css"], .stApp {
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        background-color: #0B0F17 !important;
-        color: #F1F5F9 !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        background-color: #F6F5F1 !important;
+        color: #111827 !important;
     }
-    #MainMenu, header, footer { visibility: hidden !important; }
+
+    h1, h2, h3, h4, .masthead-title, .card-heading, .kpi-value {
+        font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+        letter-spacing: -0.02em;
+    }
+
+    #MainMenu, header, footer, [data-testid="collapsedControl"], [data-testid="stSidebar"] {
+        display: none !important;
+    }
+
     .block-container {
-        padding-top: 1.1rem !important;
-        padding-bottom: 2.5rem !important;
-        max-width: 1440px !important;
+        max-width: 1180px !important;
+        padding-top: 2rem !important;
+        padding-bottom: 3.5rem !important;
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
     }
-    .hero-banner {
-        background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 14px;
-        padding: 18px 24px;
-        margin-bottom: 14px;
+
+    /* Editorial Masthead */
+    .masthead {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #E5E2DA;
+        margin-bottom: 18px;
     }
-    .hero-title { font-size: 24px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
-    .hero-sub { font-size: 13.5px; color: #94A3B8; line-height: 1.5; }
-    .panel-card {
-        background: rgba(15, 23, 42, 0.78);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 12px;
-        padding: 16px 18px;
-        margin-bottom: 14px;
+    .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: #1D4ED8;
+        margin-bottom: 6px;
     }
-    .shortlist-card {
-        background: rgba(15, 23, 42, 0.85);
-        border: 1px solid rgba(56, 189, 248, 0.22);
-        border-left: 4px solid #0EA5E9;
-        border-radius: 10px;
-        padding: 12px 16px;
+    .masthead-title {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #111827;
+        margin: 0;
+    }
+    .masthead-sub {
+        font-size: 14.5px;
+        color: #4B5563;
+        margin-top: 6px;
+        line-height: 1.5;
+    }
+    .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .meta-pill {
+        background: #FFFFFF;
+        border: 1px solid #E5E2DA;
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    /* Navigation Tabs */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background: transparent;
+        border-bottom: 1px solid #E5E2DA;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    .stTabs [data-baseweb="tab"] {
+        height: 38px;
+        background: #FFFFFF !important;
+        border: 1px solid #E5E2DA !important;
+        border-radius: 999px !important;
+        padding: 0 18px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        color: #4B5563 !important;
+    }
+    .stTabs [aria-selected="true"] {
+        background: #111827 !important;
+        border-color: #111827 !important;
+        color: #FFFFFF !important;
+    }
+    .stTabs [data-baseweb="tab-highlight"],
+    .stTabs [data-baseweb="tab-border"] {
+        display: none !important;
+    }
+
+    /* Native Bordered Streamlit Bento Containers */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E5E2DA !important;
+        border-radius: 16px !important;
+        padding: 18px 20px !important;
+        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03) !important;
+    }
+
+    /* Bento Grid Cards */
+    .bento-card {
+        background: #FFFFFF;
+        border: 1px solid #E5E2DA;
+        border-radius: 16px;
+        padding: 22px 24px;
+        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+        height: 100%;
+    }
+    .bento-soft {
+        background: #EFECE5;
+        border: 1px solid #E2DDD3;
+        border-radius: 16px;
+        padding: 20px 22px;
+        height: 100%;
+    }
+    .card-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #6B7280;
+        margin-bottom: 8px;
+    }
+    .card-heading {
+        font-size: 19px;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1.3;
         margin-bottom: 10px;
-        font-size: 13px;
-        line-height: 1.55;
-        color: #E2E8F0;
     }
-    .report-card {
-        background: rgba(17, 24, 39, 0.9);
-        border: 1px solid rgba(16, 185, 129, 0.25);
-        border-radius: 12px;
-        padding: 16px 20px;
-        font-size: 13.5px;
-        line-height: 1.6;
-        color: #E2E8F0;
+    .card-body {
+        font-size: 14px;
+        color: #374151;
+        line-height: 1.65;
+    }
+
+    /* 2x2 KPI Bento Tiles */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        height: 100%;
+    }
+    .kpi-tile {
+        background: #FFFFFF;
+        border: 1px solid #E5E2DA;
+        border-radius: 14px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .kpi-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #6B7280;
+    }
+    .kpi-value {
+        font-size: 26px;
+        font-weight: 800;
+        color: #111827;
+        margin: 6px 0 4px 0;
+        font-variant-numeric: tabular-nums;
+    }
+    .kpi-note {
+        font-size: 12px;
+        color: #4B5563;
+        line-height: 1.4;
+    }
+
+    /* Ranked Shortlist Cards */
+    .rank-card {
+        background: #FFFFFF;
+        border: 1px solid #E5E2DA;
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+    }
+    .rank-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+    .rank-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #111827;
+    }
+    .rank-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        background: #111827;
+        color: #FFFFFF;
+        font-size: 11.5px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+    .score-badge {
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        color: #1D4ED8;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+    .rank-meta {
+        font-size: 12.5px;
+        color: #4B5563;
+        line-height: 1.5;
+    }
+    .rank-meta strong {
+        color: #111827;
+    }
+
+    /* Driver Progress Bars */
+    .bar-row {
+        margin-bottom: 12px;
+    }
+    .bar-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1F2937;
+        margin-bottom: 5px;
+    }
+    .bar-track {
+        width: 100%;
+        height: 8px;
+        background: #EFECE5;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+    .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+    }
+    .bar-sub {
+        font-size: 11.5px;
+        color: #6B7280;
+        margin-top: 3px;
+    }
+
+    /* Subtle Divider & Footer */
+    .section-gap { height: 14px; }
+    .site-footer {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid #E5E2DA;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+        color: #6B7280;
     }
     </style>
     """,
@@ -103,7 +334,6 @@ def load_dashboard_data() -> dict[str, object]:
     with open(BOUNDARY_FILE, "r", encoding="utf-8") as f:
         wards_geojson = json.load(f)
 
-    # Enrich ward DataFrame directly from computed recommendations (no invented defaults)
     rec_lookup = recs.set_index("spatial_unit_id")
     opp = opp.copy()
     opp["zone_name"] = opp["spatial_unit_id"].map(rec_lookup["zone_name"]).fillna(opp["ward_name"])
@@ -112,28 +342,8 @@ def load_dashboard_data() -> dict[str, object]:
     opp["business_rationale"] = opp["spatial_unit_id"].map(rec_lookup["business_rationale"]).fillna("No data")
     opp["site_verification"] = opp["spatial_unit_id"].map(rec_lookup["site_verification"]).fillna("No data")
 
-    score_map = dict(zip(opp["spatial_unit_id"], opp["opportunity_score"]))
-    rank_map = dict(zip(opp["spatial_unit_id"], opp["rank"]))
-    name_map = dict(zip(opp["spatial_unit_id"], opp["zone_name"]))
-    fast_map = dict(zip(opp["spatial_unit_id"], opp["fast_dc_station_count"]))
-    catch_map = dict(zip(opp["spatial_unit_id"], opp["catchment_fast_kw"]))
-
     for feat in wards_geojson.get("features", []):
-        props = feat["properties"]
-        wid = f"W{int(props['wardnum']):02d}"
-        score = float(score_map.get(wid, 0.0))
-        rank = int(rank_map.get(wid, 999))
-        props["spatial_unit_id"] = wid
-        props["zone_name"] = str(name_map.get(wid, wid))
-        props["opportunity_score"] = round(score, 1)
-        props["rank"] = rank
-        props["fast_dc_station_count"] = int(fast_map.get(wid, 0))
-        props["catchment_fast_kw"] = round(float(catch_map.get(wid, 0.0)), 1)
-        # RGB fill gradient scaled by opportunity score; highlight top-5 outlines separately
-        props["fill_r"] = int(15 + score * 2.1)
-        props["fill_g"] = int(75 + (100 - score) * 0.9)
-        props["fill_b"] = int(160 + (100 - score) * 0.8)
-        props["line_width"] = 3 if rank <= 5 else 1
+        feat["properties"]["spatial_unit_id"] = f"W{int(feat['properties']['wardnum']):02d}"
 
     return {
         "units": units,
@@ -148,10 +358,133 @@ def load_dashboard_data() -> dict[str, object]:
     }
 
 
+def _plain_why(row: pd.Series) -> str:
+    """Summarize why a ward ranked here in plain, student-friendly language."""
+    total_places = int(
+        row["office_count"] + row["mall_count"] + row["hotel_count"] + row["food_bev_count"]
+    )
+    fast_kw = float(row["catchment_fast_kw"])
+    if fast_kw == 0:
+        supply_phrase = "no verified 50 kW+ fast chargers within 3 km"
+    else:
+        supply_phrase = f"{fast_kw:.0f} kW of nearby 50 kW+ supply within 3 km"
+    return (
+        f"{total_places} mapped busy places ({row['commercial_density']:.1f}/sq km) and "
+        f"{row['road_density_km_per_sqkm']:.1f} km/sq km of major roads, with {supply_phrase}."
+    )
+
+
+def _plain_check(row: pd.Series) -> str:
+    """Translate site verification into plain action items."""
+    parts = ["Check parking lease availability & local power transformer space"]
+    if int(row["osm_car_station_count"]) > 0 or float(row["catchment_all_car_kw"]) > 0:
+        parts.append("check actual kW rating & queue lines at nearby OSM car chargers")
+    return "; ".join(parts) + "."
+
+
+def _build_simple_pune_map(
+    opp_df: pd.DataFrame,
+    wards_geojson: dict,
+    chargers_df: pd.DataFrame,
+    show_all_cars: bool,
+) -> go.Figure:
+    """Build a flat, minimal light-mode choropleth map of Pune without animation."""
+    map_df = opp_df.copy()
+    map_df["Score"] = map_df["opportunity_score"].round(1)
+    map_df["Rank"] = map_df["rank"].astype(int)
+
+    fig = px.choropleth_map(
+        map_df,
+        geojson=wards_geojson,
+        locations="spatial_unit_id",
+        featureidkey="properties.spatial_unit_id",
+        color="Score",
+        color_continuous_scale=[
+            [0.0, "#F1F5F9"],
+            [0.4, "#DBEAFE"],
+            [0.7, "#60A5FA"],
+            [1.0, "#1D4ED8"],
+        ],
+        range_color=[0, 100],
+        hover_name="zone_name",
+        hover_data={
+            "spatial_unit_id": True,
+            "Rank": True,
+            "Score": ":.1f",
+            "catchment_fast_kw": ":.1f",
+        },
+        labels={"catchment_fast_kw": "3 km Fast kW"},
+        map_style="carto-positron",
+        zoom=10.55,
+        center={
+            "lat": float(map_df["centroid_lat"].mean()),
+            "lon": float(map_df["centroid_lon"].mean()),
+        },
+        opacity=0.68,
+    )
+
+    top5 = map_df[map_df["rank"] <= 5].sort_values("rank")
+    fig.add_trace(
+        go.Scattermap(
+            lat=top5["centroid_lat"],
+            lon=top5["centroid_lon"],
+            mode="markers+text",
+            marker=dict(size=18, color="#111827"),
+            text=[str(int(r)) for r in top5["rank"]],
+            textposition="middle center",
+            textfont=dict(color="#FFFFFF", size=11),
+            name="Top 5 wards",
+            hoverinfo="skip",
+        )
+    )
+
+    visible_chg = chargers_df if show_all_cars else chargers_df[chargers_df["is_fast_charger"]]
+    if not visible_chg.empty:
+        fig.add_trace(
+            go.Scattermap(
+                lat=visible_chg["latitude"],
+                lon=visible_chg["longitude"],
+                mode="markers",
+                marker=dict(size=10, color="#059669"),
+                text=visible_chg["station_name"],
+                customdata=visible_chg[["power_kw", "source"]],
+                hovertemplate=(
+                    "<b>%{text}</b><br>"
+                    "Source: %{customdata[1]} · Power: %{customdata[0]:.0f} kW"
+                    "<extra></extra>"
+                ),
+                name="Mapped chargers",
+            )
+        )
+
+    fig.update_layout(
+        margin=dict(l=0, r=0, t=0, b=0),
+        height=470,
+        paper_bgcolor="#FFFFFF",
+        coloraxis_colorbar=dict(
+            title="Score",
+            thickness=10,
+            len=0.55,
+            y=0.5,
+            bgcolor="rgba(255,255,255,0.85)",
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=0.01,
+            xanchor="left",
+            x=0.01,
+            bgcolor="rgba(255,255,255,0.92)",
+            font=dict(size=11, color="#111827"),
+        ),
+    )
+    return fig
+
+
 try:
     data = load_dashboard_data()
 except Exception as exc:
-    st.error("Failed to load GridIQ processed outputs. Run `python3 run_pipeline.py` first.")
+    st.error("Could not load processed data. Run `python3 run_pipeline.py` first.")
     st.code(str(exc))
     st.stop()
 
@@ -167,551 +500,660 @@ wards_geojson: dict = data["wards_geojson"]
 
 ward_count = len(opp_df)
 total_area_sqkm = float(units_df["area_sqkm"].sum())
-top5_df = recs_df[recs_df["is_top5"]].sort_values("priority_rank")
-top1_row = opp_df.sort_values(["opportunity_score", "spatial_unit_id"], ascending=[False, True]).iloc[0]
-
-fast_pool = chargers_df[chargers_df["is_fast_charger"]]
-fast_in_pune = int((fast_pool["scope_status"] == "INSIDE_PUNE").sum())
-fast_border = int((fast_pool["scope_status"] == "PCMC_BORDER_CATCHMENT").sum())
-top5_hex_hits = int(top5_df["hex_top10_hits"].sum()) if "hex_top10_hits" in top5_df.columns else 0
+pois_in_pune = int(
+    opp_df[["office_count", "mall_count", "hotel_count", "food_bev_count"]].to_numpy().sum()
+)
+road_km_total = float(opp_df["road_length_km"].sum())
+fast_pool_count = int(chargers_df["is_fast_charger"].sum())
+fast_pune_count = int(
+    ((chargers_df["scope_status"] == "INSIDE_PUNE") & (chargers_df["is_fast_charger"])).sum()
+)
+fast_border_count = int(
+    (
+        (chargers_df["scope_status"] == "PCMC_BORDER_CATCHMENT")
+        & (chargers_df["is_fast_charger"])
+    ).sum()
+)
 mc_runs = int(sens_df["mc_runs"].iloc[0])
 n_wide = int(sens_df["scenarios_tested"].iloc[0])
 score_area_r = float(opp_df["opportunity_score"].corr(opp_df["area_sqkm"]))
 comm_acc_r = float(opp_df["commercial_score"].corr(opp_df["accessibility_score"]))
+top5_df = opp_df[opp_df["rank"] <= 5].sort_values("rank")
+top5_hex_hits = int(recs_df.loc[recs_df["is_top5"], "hex_top10_hits"].sum())
+
+w12_comp = comp_df.loc[comp_df["spatial_unit_id"] == "W12"].iloc[0]
+w14_comp = comp_df.loc[comp_df["spatial_unit_id"] == "W14"].iloc[0]
+w02_comp = comp_df.loc[comp_df["spatial_unit_id"] == "W02"].iloc[0]
 
 # ------------------------------------------------------------
-# HEADER & CORE KPI STRIP
+# EDITORIAL MASTHEAD
 # ------------------------------------------------------------
 st.markdown(
     f"""
-    <div class="hero-banner">
-        <div class="hero-title">⚡ GridIQ — Pune EV Charging Screening</div>
-        <div class="hero-sub">
-            Helps organisations planning EV charging stations in <strong>Pune ({ward_count} Electoral Wards, 2022)</strong> decide
-            <strong>which areas to investigate first</strong>, showing computed drivers, robustness, and honest limits.
-            PCMC is excluded from scoring and included only as 3 km border-catchment competition.
+    <div class="masthead">
+        <div>
+            <div class="eyebrow">GridIQ · Pune EV Infrastructure Case Study</div>
+            <h1 class="masthead-title">Where should Pune install EV fast chargers next?</h1>
+            <div class="masthead-sub">
+                A transparent, Pune-only screening study by <strong>Ujwal Hake</strong> — comparing all
+                {ward_count} electoral wards (2022 map) to shortlist where field audits should begin.
+            </div>
+        </div>
+        <div class="pill-row">
+            <span class="meta-pill">Pune Only ({ward_count} Wards)</span>
+            <span class="meta-pill">PCMC = 3 km Border Context</span>
+            <span class="meta-pill">Screening Shortlist</span>
         </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-k1, k2, k3, k4 = st.columns(4)
-with k1:
-    st.metric("Spatial Units Scored", f"{ward_count} Wards", f"{total_area_sqkm:.1f} sq km (size corr r={score_area_r:.2f})")
-with k2:
-    st.metric("Verified Fast DC (>=50 kW)", f"{fast_in_pune} Pune + {fast_border} Border", f"{len(chargers_df)} OCM+OSM stations reviewed")
-with k3:
-    st.metric("#1 Screening Priority", f"{top1_row['zone_name']}", f"Score {top1_row['opportunity_score']:.1f}/100 ({top1_row['spatial_unit_id']})")
-with k4:
-    st.metric("Monte Carlo / Grid", f"{mc_runs:,} / {n_wide}", f"{top5_hex_hits}/10 top equal-area hexes in Top 5")
-
 # ------------------------------------------------------------
-# SIDEBAR FILTERS (PUNE ONLY)
-# ------------------------------------------------------------
-st.sidebar.markdown("### Filters (Pune Wards)")
-search_query = st.sidebar.text_input("Search ward name or ID", value="", placeholder="e.g. Erandwane, W16, Baner...")
-supply_filter = st.sidebar.selectbox(
-    "3 km >=50 kW Catchment Status",
-    ["All Pune Wards", "Unserved Catchment (0 kW)", "Catchment Covered (>0 kW)"],
-)
-min_score = st.sidebar.slider("Minimum Opportunity Score", 0.0, 100.0, 0.0, 5.0)
-
-filtered_df = opp_df.copy()
-if supply_filter == "Unserved Catchment (0 kW)":
-    filtered_df = filtered_df[filtered_df["catchment_fast_kw"] == 0]
-elif supply_filter == "Catchment Covered (>0 kW)":
-    filtered_df = filtered_df[filtered_df["catchment_fast_kw"] > 0]
-filtered_df = filtered_df[filtered_df["opportunity_score"] >= min_score]
-if search_query.strip():
-    filtered_df = filtered_df[
-        filtered_df["zone_name"].str.contains(search_query, case=False, na=False)
-        | filtered_df["spatial_unit_id"].str.contains(search_query, case=False, na=False)
-    ]
-
-st.sidebar.markdown("---")
-st.sidebar.metric("Pune Wards in View", f"{len(filtered_df)} / {ward_count}")
-if not filtered_df.empty:
-    st.sidebar.metric("Mean Score in View", f"{filtered_df['opportunity_score'].mean():.1f}")
-st.sidebar.download_button(
-    label="Download Filtered Wards (CSV)",
-    data=filtered_df.to_csv(index=False).encode("utf-8"),
-    file_name="gridiq_pune_screening.csv",
-    mime="text/csv",
-    width="stretch",
-)
-
-# ------------------------------------------------------------
-# THREE VIEWS ONLY: (1) THE ANSWER, (2) THE EVIDENCE, (3) METHOD & LIMITS
+# THREE VIEWS ONLY
 # ------------------------------------------------------------
 tab_answer, tab_evidence, tab_method = st.tabs([
-    "1. The Answer (Top 5 + Map)",
-    "2. The Evidence (Drivers, Robustness & Area Report Card)",
-    "3. Method & Limits",
+    "01 · The Story & Answer",
+    "02 · Explore Any Ward & Evidence",
+    "03 · How I Built It & Limits",
 ])
 
 # ============================================================
-# VIEW 1: THE ANSWER (TOP 5 + MAP)
+# VIEW 1: THE STORY & ANSWER
 # ============================================================
 with tab_answer:
-    col_map, col_list = st.columns([6, 5])
+    hero_left, hero_right = st.columns([7, 5], gap="medium")
 
-    with col_map:
-        st.markdown("#### Pune Electoral Wards & Fast-Charger Map")
-        charger_mode = st.radio(
-            "Charger Markers",
-            ["Verified >=50 kW (incl. 3km PCMC border)", "All OCM + OSM Car Stations"],
-            horizontal=True,
-        )
-        visible_chargers = (
-            chargers_df[chargers_df["is_fast_charger"]]
-            if charger_mode.startswith("Verified")
-            else chargers_df
-        )
-
-        visible_ids = set(filtered_df["spatial_unit_id"])
-        filtered_geojson = {
-            **wards_geojson,
-            "features": [
-                f for f in wards_geojson["features"]
-                if f["properties"]["spatial_unit_id"] in visible_ids
-            ],
-        }
-
-        layers = [
-            pdk.Layer(
-                "GeoJsonLayer",
-                data=filtered_geojson,
-                pickable=True,
-                stroked=True,
-                filled=True,
-                get_fill_color="[properties.fill_r, properties.fill_g, properties.fill_b, 155]",
-                get_line_color="[255, 255, 255, 210]",
-                get_line_width="properties.line_width",
-                line_width_min_pixels=1,
-            ),
-            pdk.Layer(
-                "TextLayer",
-                data=filtered_df,
-                get_position=["centroid_lon", "centroid_lat"],
-                get_text="spatial_unit_id",
-                get_size=11,
-                get_color="[248, 250, 252, 220]",
-            ),
-        ]
-        if not visible_chargers.empty:
-            layers.append(
-                pdk.Layer(
-                    "ScatterplotLayer",
-                    data=visible_chargers,
-                    get_position=["longitude", "latitude"],
-                    get_radius=240,
-                    get_fill_color="[16, 185, 129, 240]",
-                    get_line_color="[255, 255, 255, 255]",
-                    line_width_min_pixels=1.5,
-                    pickable=True,
-                )
-            )
-
-        deck = pdk.Deck(
-            layers=layers,
-            initial_view_state=pdk.ViewState(
-                latitude=float(units_df["centroid_lat"].mean()),
-                longitude=float(units_df["centroid_lon"].mean()),
-                zoom=11.0,
-                pitch=0,
-            ),
-            map_style=pdk.map_styles.CARTO_DARK,
-            tooltip={
-                "html": "<b>{zone_name}</b> {station_name}<br/>"
-                        "<b>ID:</b> {spatial_unit_id} &bull; <b>Rank:</b> #{rank}<br/>"
-                        "<b>Score:</b> {opportunity_score}<br/>"
-                        "<b>3km Fast Supply:</b> {catchment_fast_kw} kW",
-                "style": {"backgroundColor": "#0F172A", "color": "#F8FAFC", "border": "1px solid #38BDF8"},
-            },
-        )
-        st.pydeck_chart(deck, width="stretch")
-        st.caption(
-            "Polygons colored by screening score (brighter red/coral = higher opportunity). "
-            "Green circles = mapped EV charging stations; Top-5 wards carry thicker boundaries."
+    with hero_left:
+        st.markdown(
+            f"""
+            <div class="bento-card">
+                <div class="card-kicker">How I Spotted the Problem</div>
+                <div class="card-heading">Raw counts tricked my first model — busy central Pune was being hidden by large suburbs.</div>
+                <div class="card-body">
+                    When I mapped public EV chargers around Pune, most fast stations clustered along highways and near the
+                    PCMC border. Yet when I first counted shops and roads by ward, big outer wards like
+                    <strong>Aundh–Balewadi</strong> looked #1 simply because they cover more land ({w12_comp['area_sqkm']:.1f} sq km vs. 1–6 sq km in the city centre).
+                    <br/><br/>
+                    To fix that, I measured every ward <strong>per square kilometre</strong>, added major road lengths,
+                    cross-checked Open Charge Map against OpenStreetMap, and counted existing <strong>50 kW+ chargers within 3 km</strong>
+                    (even just across the PCMC border). That uncovered five compact, under-served wards in central Pune.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
-    with col_list:
-        st.markdown("#### Ranked Top-5 Investigation Shortlist")
-        for _, row in top5_df.iterrows():
+    with hero_right:
+        st.markdown(
+            f"""
+            <div class="kpi-grid">
+                <div class="kpi-tile">
+                    <div class="kpi-label">Study Area</div>
+                    <div class="kpi-value">{ward_count} wards</div>
+                    <div class="kpi-note">{total_area_sqkm:.0f} sq km across Pune (2022 PMC boundaries)</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-label">Busy Places Mapped</div>
+                    <div class="kpi-value">{pois_in_pune:,}</div>
+                    <div class="kpi-note">Offices, malls, hotels, restaurants &amp; cafes inside Pune</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-label">Roads Measured</div>
+                    <div class="kpi-value">{road_km_total:,.0f} km</div>
+                    <div class="kpi-note">Clipped arterial &amp; collector road lengths inside wards</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-label">Verified 50 kW+ Pool</div>
+                    <div class="kpi-value">{fast_pool_count} stations</div>
+                    <div class="kpi-note">{fast_pune_count} inside Pune + {fast_border_count} across PCMC border ({len(chargers_df)} total reviewed)</div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown('<div class="section-gap"></div>', unsafe_allow_html=True)
+
+    # Main Answer Bento Row: Simple Flat Map + Top 5 Cards
+    map_col, list_col = st.columns([6, 6], gap="medium")
+
+    with map_col:
+        with st.container(border=True):
             st.markdown(
-                f"""
-                <div class="shortlist-card">
-                    <strong>#{int(row['priority_rank'])} — {row['zone_name']} ({row['spatial_unit_id']})</strong>
-                    &nbsp;&bull;&nbsp; Score: <strong>{row['opportunity_score']:.1f}/100</strong>
-                    &nbsp;&bull;&nbsp; Area: {row['area_sqkm']:.2f} sq km<br/>
-                    <strong>Why:</strong> {row['business_rationale']}<br/>
-                    <strong>What to verify on site:</strong> {row['site_verification'].replace('Verify on site: ', '')}
+                """
+                <div class="card-kicker">Pune Screening Map</div>
+                <div class="card-heading">Where the highest-scoring wards sit</div>
+                """,
+                unsafe_allow_html=True,
+            )
+            show_all_cars = st.checkbox(
+                "Also show unverified-kW OSM & sub-50 kW stations",
+                value=False,
+            )
+            map_fig = _build_simple_pune_map(
+                opp_df=opp_df,
+                wards_geojson=wards_geojson,
+                chargers_df=chargers_df,
+                show_all_cars=show_all_cars,
+            )
+            st.plotly_chart(
+                map_fig,
+                width="stretch",
+                config={"scrollZoom": False, "displayModeBar": False},
+            )
+            st.markdown(
+                """
+                <div class="kpi-note" style="margin-top: 8px;">
+                    Darker blue wards score higher. Numbered black dots mark the Top 5; green dots show existing chargers.
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-    with st.expander(f"View Full Filtered Table ({len(filtered_df)} Wards)", expanded=False):
-        st.dataframe(
-            filtered_df[
-                [
-                    "rank",
-                    "spatial_unit_id",
-                    "zone_name",
-                    "area_sqkm",
-                    "opportunity_score",
-                    "commercial_score",
-                    "accessibility_score",
-                    "supply_gap_score",
-                    "catchment_fast_kw",
-                    "osm_car_station_count",
-                ]
-            ],
-            width="stretch",
-            hide_index=True,
+    with list_col:
+        cards_html = []
+        for _, row in top5_df.iterrows():
+            wname = html.escape(str(row["zone_name"]))
+            wid = html.escape(str(row["spatial_unit_id"]))
+            why_txt = html.escape(_plain_why(row))
+            chk_txt = html.escape(_plain_check(row))
+            cards_html.append(
+                f'<div class="rank-card">'
+                f'<div class="rank-card-top">'
+                f'<div class="rank-title-wrap"><span class="rank-num">{int(row["rank"])}</span>'
+                f'<span>{wname} <span style="color:#6B7280;font-weight:500;">({wid})</span></span></div>'
+                f'<span class="score-badge">{row["opportunity_score"]:.1f} / 100</span>'
+                f'</div>'
+                f'<div class="rank-meta"><strong>Why:</strong> {why_txt}<br/>'
+                f'<strong>Check on site:</strong> {chk_txt}</div>'
+                f'</div>'
+            )
+        st.markdown(
+            f'<div class="bento-soft">'
+            f'<div class="card-kicker">The Shortlist</div>'
+            f'<div class="card-heading">Top 5 Pune areas to investigate first</div>'
+            f'{"".join(cards_html)}</div>',
+            unsafe_allow_html=True,
+        )
+
+    st.markdown('<div class="section-gap"></div>', unsafe_allow_html=True)
+
+    # Bottom Insight Strip: What Changed My Mind
+    st.markdown(
+        '<div class="card-kicker" style="margin-top:6px;">What Fixing My First Draft Revealed</div>',
+        unsafe_allow_html=True,
+    )
+    ins1, ins2, ins3 = st.columns(3, gap="medium")
+    with ins1:
+        st.markdown(
+            f"""
+            <div class="bento-card">
+                <div class="card-kicker">01 · Cross-Border Supply</div>
+                <div class="card-heading" style="font-size:16px;">Aundh–Balewadi dropped #{int(w12_comp['phase1_rank'])} → #{int(w12_comp['phase2_rank'])}</div>
+                <div class="card-body" style="font-size:13px;">
+                    Raw counts made Aundh look #1. Counting 3 km spillover from Baner (75 kW) and PCMC Wakad (60 kW),
+                    plus {int(w12_comp['osm_car_station_count'])} OSM car stations in Aundh, showed it is much better served than central Pune.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with ins2:
+        st.markdown(
+            f"""
+            <div class="bento-card">
+                <div class="card-kicker">02 · Size Bias Fixed</div>
+                <div class="card-heading" style="font-size:16px;">Pashan–Bawdhan dropped #{int(w14_comp['phase1_rank'])} → #{int(w14_comp['phase2_rank'])}</div>
+                <div class="card-body" style="font-size:13px;">
+                    A {w14_comp['area_sqkm']:.1f} sq km suburb shouldn't beat a dense 2 sq km market just because it covers more area.
+                    Dividing by area flipped the score-vs-size correlation to <strong>r = {score_area_r:.2f}</strong>.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with ins3:
+        st.markdown(
+            f"""
+            <div class="bento-card">
+                <div class="card-kicker">03 · Two Charger Sources</div>
+                <div class="card-heading" style="font-size:16px;">Tingrenagar dropped #{int(w02_comp['phase1_rank'])} → #{int(w02_comp['phase2_rank'])}</div>
+                <div class="card-body" style="font-size:13px;">
+                    Open Charge Map missed a 60 kW station near Pune Airport mapped on OpenStreetMap.
+                    Combining both sources caught it immediately instead of recommending an already-served ward.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
 # ============================================================
-# VIEW 2: THE EVIDENCE (REPORT CARD, DRIVERS, ROBUSTNESS)
+# VIEW 2: EXPLORE ANY WARD & EVIDENCE
 # ============================================================
 with tab_evidence:
-    st.markdown("#### Area Report Card (Any Pune Ward)")
-    selected_ward = st.selectbox(
-        "Select a Pune ward to inspect",
+    st.markdown(
+        """
+        <div class="bento-card" style="margin-bottom:14px;">
+            <div class="card-kicker">Ward Report Card</div>
+            <div class="card-heading">Inspect any of Pune's 58 wards</div>
+            <div class="card-body">
+                Pick a ward below (or filter the full table) to see its score, three driver values, nearby chargers,
+                how sensitive its rank is across 1,000 weight tests, and what a team needs to verify in person.
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    f1, f2, f3 = st.columns([5, 3, 2])
+    selected_ward = f1.selectbox(
+        "Choose a Pune ward",
         options=opp_df["zone_name"].tolist(),
         index=0,
     )
+    search_filter = f2.text_input(
+        "Filter full table by name or ID",
+        value="",
+        placeholder="e.g. Baner, W12, Pune Station...",
+    )
+    f3.markdown('<div style="height:28px;"></div>', unsafe_allow_html=True)
+    f3.download_button(
+        label="Export CSV",
+        data=opp_df.to_csv(index=False).encode("utf-8"),
+        file_name="gridiq_pune_58_wards.csv",
+        mime="text/csv",
+        width="stretch",
+    )
+
     w_opp = opp_df[opp_df["zone_name"] == selected_ward].iloc[0]
     w_id = w_opp["spatial_unit_id"]
     w_sens = sens_df[sens_df["spatial_unit_id"] == w_id].iloc[0]
     w_comp = comp_df[comp_df["spatial_unit_id"] == w_id].iloc[0]
 
-    rc1, rc2, rc3, rc4 = st.columns(4)
-    rc1.metric("Screening Rank & Score", f"#{int(w_opp['rank'])} / {ward_count}", f"Score {w_opp['opportunity_score']:.2f} / 100")
-    rc2.metric("Commercial Activity", f"{w_opp['commercial_score']:.1f} / 100", f"{w_opp['commercial_density']:.2f} weighted POIs / sq km")
-    rc3.metric("Road Accessibility", f"{w_opp['accessibility_score']:.1f} / 100", f"{w_opp['road_density_km_per_sqkm']:.2f} weighted km / sq km")
-    rc4.metric("Supply Gap (3km >=50kW)", f"{w_opp['supply_gap_score']:.1f} / 100", f"{w_opp['catchment_fast_kw']:.1f} kW decay; {int(w_opp['osm_car_station_count'])} OSM car")
+    # Report Card Bento Row
+    rc_left, rc_mid, rc_right = st.columns([4, 4, 4], gap="medium")
 
-    ev_l, ev_r = st.columns([5, 6])
-    with ev_l:
-        poi_bars = pd.DataFrame(
-            {
-                "POI Type": ["Restaurants", "Cafes", "Fast Food", "Offices", "Hotels", "Malls"],
-                "Count": [
-                    int(w_opp["restaurant_count"]),
-                    int(w_opp["cafe_count"]),
-                    int(w_opp["fast_food_count"]),
-                    int(w_opp["office_count"]),
-                    int(w_opp["hotel_count"]),
-                    int(w_opp["mall_count"]),
-                ],
-            }
-        )
-        fig_poi = px.bar(
-            poi_bars,
-            x="POI Type",
-            y="Count",
-            text="Count",
-            color="POI Type",
-            color_discrete_sequence=["#38BDF8", "#06B6D4", "#818CF8", "#10B981", "#F59E0B", "#EC4899"],
-        )
-        fig_poi.update_traces(textposition="outside")
-        fig_poi.update_layout(
-            template="plotly_dark",
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            showlegend=False,
-            height=260,
-            margin=dict(l=10, r=10, t=20, b=10),
-        )
-        st.plotly_chart(fig_poi, width="stretch", config={"displayModeBar": False})
-
-    with ev_r:
+    with rc_left:
         st.markdown(
             f"""
-            <div class="report-card">
-                <strong>Report Card — {selected_ward} ({w_id}, {w_opp['area_sqkm']:.2f} sq km)</strong><br/>
-                &bull; <strong>Classification:</strong> {w_opp['recommendation_type']}<br/>
-                &bull; <strong>Monte Carlo Robustness ({int(w_sens['mc_runs']):,} runs):</strong>
-                  Rank #{int(w_sens['mc_best_rank'])}–#{int(w_sens['mc_worst_rank'])}
-                  (avg #{w_sens['mc_avg_rank']:.1f}; {w_sens['mc_top5_pct']:.1f}% top-5, {w_sens['mc_top10_pct']:.1f}% top-10)<br/>
-                &bull; <strong>Method Cross-Checks:</strong>
-                  Percentile rank #{int(w_opp['pct_norm_rank'])} &bull;
-                  Decorrelated road rank #{int(w_opp['decorr_rank'])} &bull;
-                  All-car supply rank #{int(w_opp['enriched_supply_rank'])} &bull;
-                  {int(w_sens['hex_top10_hits'])} Top-10 hex hotspot(s)<br/>
-                &bull; <strong>Phase 1 &rarr; Phase 2 Shift:</strong>
-                  #{int(w_comp['phase1_rank'])} &rarr; #{int(w_comp['phase2_rank'])} ({int(w_comp['rank_delta_p1_to_p2']):+d}) — {w_comp['rank_change_reason']}<br/>
-                &bull; <strong>What to verify on site:</strong> {w_opp['site_verification'].replace('Verify on site: ', '')}
+            <div class="bento-card">
+                <div class="card-kicker">Selected Ward · {html.escape(str(w_id))}</div>
+                <div class="card-heading">{html.escape(str(selected_ward))}</div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 14px 0;">
+                    <span class="score-badge">Rank #{int(w_opp['rank'])} of {ward_count}</span>
+                    <span class="meta-pill">Score {w_opp['opportunity_score']:.1f} / 100</span>
+                    <span class="meta-pill">{w_opp['area_sqkm']:.2f} sq km</span>
+                </div>
+                <div class="card-body" style="font-size:13px;">
+                    <strong>Why it scored here:</strong> {html.escape(_plain_why(w_opp))}<br/><br/>
+                    <strong>Phase 1 → Phase 2 change:</strong> #{int(w_comp['phase1_rank'])} → #{int(w_comp['phase2_rank'])}
+                    ({int(w_comp['rank_delta_p1_to_p2']):+d} places). {html.escape(str(w_comp['rank_change_reason']))}
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown("---")
-    st.markdown("#### Driver Diagnostics & Before/After Shortlist Shifts")
-    d1, d2 = st.columns(2)
-    with d1:
-        scatter_df = opp_df.copy()
-        scatter_df["Catchment Status"] = scatter_df["catchment_fast_kw"].apply(
-            lambda v: "Catchment >0 kW" if v > 0 else "Unserved (0 kW)"
+    with rc_mid:
+        c_val = float(w_opp["commercial_score"])
+        a_val = float(w_opp["accessibility_score"])
+        g_val = float(w_opp["supply_gap_score"])
+        st.markdown(
+            f"""
+            <div class="bento-card">
+                <div class="card-kicker">The Three Score Drivers (0–100)</div>
+                <div class="bar-row">
+                    <div class="bar-label"><span>Busy Places Density (40%)</span><span>{c_val:.1f}</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:{c_val:.1f}%;background:#1D4ED8;"></div></div>
+                    <div class="bar-sub">{w_opp['commercial_density']:.2f} weighted venues per sq km</div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-label"><span>Main Road Access (35%)</span><span>{a_val:.1f}</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:{a_val:.1f}%;background:#0F766E;"></div></div>
+                    <div class="bar-sub">{w_opp['road_density_km_per_sqkm']:.2f} weighted road km per sq km</div>
+                </div>
+                <div class="bar-row" style="margin-bottom:0;">
+                    <div class="bar-label"><span>Missing 50 kW+ Chargers (25%)</span><span>{g_val:.1f}</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:{g_val:.1f}%;background:#B45309;"></div></div>
+                    <div class="bar-sub">{w_opp['catchment_fast_kw']:.1f} kW within 3 km · {int(w_opp['osm_car_station_count'])} OSM car stations in ward</div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-        fig_drivers = px.scatter(
-            scatter_df,
-            x="commercial_density",
-            y="road_density_km_per_sqkm",
-            size="area_sqkm",
-            color="Catchment Status",
-            hover_name="zone_name",
-            hover_data={"spatial_unit_id": True, "rank": True, "opportunity_score": ":.1f"},
-            title=f"Commercial vs Road Density (r = {comm_acc_r:.2f})",
-            color_discrete_map={"Unserved (0 kW)": "#0EA5E9", "Catchment >0 kW": "#10B981"},
-        )
-        fig_drivers.update_layout(
-            template="plotly_dark",
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            height=340,
-            xaxis_title="Weighted Commercial POIs / sq km",
-            yaxis_title="Weighted Road km / sq km",
-        )
-        st.plotly_chart(fig_drivers, width="stretch", config={"displayModeBar": False})
 
-    with d2:
-        fig_area = px.scatter(
-            scatter_df,
-            x="area_sqkm",
-            y="opportunity_score",
-            color="Catchment Status",
-            hover_name="zone_name",
-            hover_data={"spatial_unit_id": True, "rank": True},
-            title=f"Opportunity Score vs Ward Area (r = {score_area_r:.2f}, no size bonus)",
-            color_discrete_map={"Unserved (0 kW)": "#0EA5E9", "Catchment >0 kW": "#10B981"},
+    with rc_right:
+        st.markdown(
+            f"""
+            <div class="bento-soft">
+                <div class="card-kicker">Stability &amp; What to Check On Site</div>
+                <div class="card-body" style="font-size:13px;">
+                    <strong>Across {int(w_sens['mc_runs']):,} weight tests:</strong>
+                    ranked between <strong>#{int(w_sens['mc_best_rank'])} and #{int(w_sens['mc_worst_rank'])}</strong>
+                    (landed in Top 10 in <strong>{w_sens['mc_top10_pct']:.0f}%</strong> of runs;
+                    {int(w_sens['hex_top10_hits'])} Top-10 equal-size hex hit(s)).<br/><br/>
+                    <strong>Cross-checks:</strong>
+                    Percentile rank #{int(w_opp['pct_norm_rank'])} ·
+                    All-car supply rank #{int(w_opp['enriched_supply_rank'])}.<br/><br/>
+                    <strong>What to verify on site:</strong> {html.escape(_plain_check(w_opp))}
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-        fig_area.update_layout(
-            template="plotly_dark",
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            height=340,
-            xaxis_title="Ward Area (sq km)",
-            yaxis_title="Opportunity Score (0–100)",
-        )
-        st.plotly_chart(fig_area, width="stretch", config={"displayModeBar": False})
 
-    st.markdown("##### Before / After Shortlist Comparison (Phase 1 Raw Counts -> Phase 2 Upgraded)")
-    key_comp_ids = {"W16", "W17", "W20", "W19", "W10", "W12", "W14", "W02"}
-    comp_view = comp_df[
-        (comp_df["phase2_rank"] <= 5) | (comp_df["spatial_unit_id"].isin(key_comp_ids))
-    ][
-        [
-            "spatial_unit_id",
-            "ward_name",
-            "area_sqkm",
-            "phase1_rank",
-            "phase2_rank",
-            "rank_delta_p1_to_p2",
-            "pct_norm_rank",
-            "decorr_rank",
-            "enriched_supply_rank",
-            "rank_change_reason",
-        ]
-    ].rename(
-        columns={
-            "spatial_unit_id": "Ward ID",
-            "ward_name": "Ward Name",
-            "area_sqkm": "Area (sq km)",
-            "phase1_rank": "Phase 1 Raw Rank",
-            "phase2_rank": "Phase 2 Rank",
-            "rank_delta_p1_to_p2": "Delta",
-            "pct_norm_rank": "Pct-Rank",
-            "decorr_rank": "Decorr-Road Rank",
-            "enriched_supply_rank": "All-Car Supply Rank",
-            "rank_change_reason": "Why Rank Changed",
-        }
-    )
-    st.dataframe(comp_view, width="stretch", hide_index=True)
+    st.markdown('<div class="section-gap"></div>', unsafe_allow_html=True)
 
-    st.markdown("---")
-    st.markdown("#### Robustness Study & Live Weight Explorer")
+    # Evidence Charts Row
+    ev_left, ev_right = st.columns([5, 7], gap="medium")
 
-    top15_sens = sens_df.head(15).copy()
-    fig_mc = go.Figure()
-    for _, r in top15_sens.iterrows():
-        fig_mc.add_trace(
-            go.Scatter(
-                x=[r["mc_best_rank"], r["mc_worst_rank"]],
-                y=[r["ward_name"], r["ward_name"]],
-                mode="lines",
-                line=dict(color="#38BDF8", width=4),
-                showlegend=False,
+    with ev_left:
+        with st.container(border=True):
+            st.markdown(
+                """
+                <div class="card-kicker">Mapped Venues in Selected Ward</div>
+                <div class="card-heading" style="font-size:16px;">What kinds of busy places sit here?</div>
+                """,
+                unsafe_allow_html=True,
             )
-        )
-    fig_mc.add_trace(
-        go.Scatter(
-            x=top15_sens["mc_avg_rank"],
-            y=top15_sens["ward_name"],
-            mode="markers",
-            marker=dict(color="#10B981", size=9),
-            name="Mean MC Rank",
-        )
-    )
-    fig_mc.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        title=f"Rank Spread Across {mc_runs:,} Monte Carlo Weight Draws (Top 15 Baseline Wards)",
-        xaxis_title="Rank (1 = Best, lower is better)",
-        yaxis=dict(autorange="reversed"),
-        height=400,
-        margin=dict(l=10, r=20, t=40, b=20),
-    )
-    st.plotly_chart(fig_mc, width="stretch", config={"displayModeBar": False})
+            poi_bars = pd.DataFrame(
+                {
+                    "Category": ["Restaurants", "Cafes", "Fast Food", "Offices", "Hotels", "Malls"],
+                    "Count": [
+                        int(w_opp["restaurant_count"]),
+                        int(w_opp["cafe_count"]),
+                        int(w_opp["fast_food_count"]),
+                        int(w_opp["office_count"]),
+                        int(w_opp["hotel_count"]),
+                        int(w_opp["mall_count"]),
+                    ],
+                }
+            )
+            fig_poi = px.bar(
+                poi_bars,
+                x="Count",
+                y="Category",
+                orientation="h",
+                text="Count",
+                color_discrete_sequence=["#1D4ED8"],
+            )
+            fig_poi.update_traces(textposition="outside")
+            fig_poi.update_layout(
+                template="plotly_white",
+                paper_bgcolor="#FFFFFF",
+                plot_bgcolor="#FFFFFF",
+                height=260,
+                margin=dict(l=10, r=30, t=10, b=10),
+                xaxis_title="Count in ward",
+                yaxis_title=None,
+                yaxis=dict(autorange="reversed"),
+            )
+            st.plotly_chart(fig_poi, width="stretch", config={"displayModeBar": False})
 
-    # Live Weight Explorer — stability message computed 100% live from sim_df
-    p1, p2, p3, p4 = st.columns(4)
-    if "w_c" not in st.session_state:
-        st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.40, 0.35, 0.25
-    if p1.button("Baseline (40/35/25)"):
-        st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.40, 0.35, 0.25
-    if p2.button("Commercial Focus (55/25/20)"):
-        st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.55, 0.25, 0.20
-    if p3.button("Road Access Focus (25/55/20)"):
-        st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.25, 0.55, 0.20
-    if p4.button("Supply Gap Focus (20/20/60)"):
-        st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.20, 0.20, 0.60
+    with ev_right:
+        with st.container(border=True):
+            st.markdown(
+                f"""
+                <div class="card-kicker">Size-Bias &amp; Robustness Proof</div>
+                <div class="card-heading" style="font-size:16px;">Do bigger wards win unfairly? No (r = {score_area_r:.2f})</div>
+                """,
+                unsafe_allow_html=True,
+            )
+            scatter_df = opp_df.copy()
+            scatter_df["Group"] = scatter_df.apply(
+                lambda r: (
+                    "Top 5"
+                    if r["rank"] <= 5
+                    else ("Within 3 km of 50 kW+" if r["catchment_fast_kw"] > 0 else "Other wards")
+                ),
+                axis=1,
+            )
+            fig_area = px.scatter(
+                scatter_df,
+                x="area_sqkm",
+                y="opportunity_score",
+                color="Group",
+                hover_name="zone_name",
+                hover_data={"spatial_unit_id": True, "rank": True},
+                color_discrete_map={
+                    "Top 5": "#1D4ED8",
+                    "Within 3 km of 50 kW+": "#059669",
+                    "Other wards": "#9CA3AF",
+                },
+            )
+            fig_area.update_layout(
+                template="plotly_white",
+                paper_bgcolor="#FFFFFF",
+                plot_bgcolor="#FFFFFF",
+                height=260,
+                margin=dict(l=10, r=10, t=10, b=10),
+                xaxis_title="Ward area (sq km)",
+                yaxis_title="Score (0–100)",
+                legend=dict(orientation="h", y=1.12, x=0, title=None),
+            )
+            st.plotly_chart(fig_area, width="stretch", config={"displayModeBar": False})
 
-    sc1, sc2, sc3 = st.columns(3)
-    w_c = sc1.slider("Commercial Weight", 0.0, 1.0, float(st.session_state.w_c), 0.05)
-    w_a = sc2.slider("Road Access Weight", 0.0, 1.0, float(st.session_state.w_a), 0.05)
-    w_g = sc3.slider("Supply Gap Weight", 0.0, 1.0, float(st.session_state.w_g), 0.05)
+    st.markdown('<div class="section-gap"></div>', unsafe_allow_html=True)
 
-    total_w = w_c + w_a + w_g
-    if total_w == 0:
-        w1_norm, w2_norm, w3_norm = 0.40, 0.35, 0.25
-    else:
-        w1_norm, w2_norm, w3_norm = w_c / total_w, w_a / total_w, w_g / total_w
+    # Interactive Priority Tester + Filtered Full Table
+    test_left, test_right = st.columns([6, 6], gap="medium")
 
-    sim_df = opp_df.copy()
-    sim_df["simulated_score"] = (
-        w1_norm * sim_df["commercial_score"]
-        + w2_norm * sim_df["accessibility_score"]
-        + w3_norm * sim_df["supply_gap_score"]
-    ).round(2)
-    sim_df = sim_df.sort_values(["simulated_score", "spatial_unit_id"], ascending=[False, True]).reset_index(drop=True)
-    sim_df["simulated_rank"] = sim_df.index + 1
-    sim_df["rank_delta"] = sim_df["rank"] - sim_df["simulated_rank"]
+    with test_left:
+        with st.container(border=True):
+            st.markdown(
+                """
+                <div class="card-kicker">Interactive Sanity Check</div>
+                <div class="card-heading" style="font-size:17px;">Try changing the 3 priorities yourself</div>
+                """,
+                unsafe_allow_html=True,
+            )
+            b1, b2, b3, b4 = st.columns(4)
+            if "w_c" not in st.session_state:
+                st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.40, 0.35, 0.25
+            if b1.button("Balanced (40/35/25)"):
+                st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.40, 0.35, 0.25
+            if b2.button("Busy Places (55/25/20)"):
+                st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.55, 0.25, 0.20
+            if b3.button("Road Access (25/55/20)"):
+                st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.25, 0.55, 0.20
+            if b4.button("Missing Chargers (20/20/60)"):
+                st.session_state.w_c, st.session_state.w_a, st.session_state.w_g = 0.20, 0.20, 0.60
 
-    baseline_top5_ids = set(opp_df.loc[opp_df["rank"] <= 5, "spatial_unit_id"])
-    sim_top5_ids = set(sim_df.head(5)["spatial_unit_id"])
-    overlap_n = len(baseline_top5_ids & sim_top5_ids)
-    max_shift_top10 = int(sim_df.head(10)["rank_delta"].abs().max())
+            s1, s2, s3 = st.columns(3)
+            w_c = s1.slider("Busy Places", 0.0, 1.0, float(st.session_state.w_c), 0.05)
+            w_a = s2.slider("Road Access", 0.0, 1.0, float(st.session_state.w_a), 0.05)
+            w_g = s3.slider("Missing Chargers", 0.0, 1.0, float(st.session_state.w_g), 0.05)
 
-    if overlap_n == 5:
-        live_stability_note = f"All 5 baseline Top-5 wards stay in Top 5 under ({w1_norm:.0%}/{w2_norm:.0%}/{w3_norm:.0%})."
-    elif overlap_n >= 3:
-        live_stability_note = f"{overlap_n} of 5 baseline Top-5 wards hold under ({w1_norm:.0%}/{w2_norm:.0%}/{w3_norm:.0%}); rankings shift by up to {max_shift_top10} places in Top 10."
-    else:
-        live_stability_note = f"Only {overlap_n} of 5 baseline Top-5 wards hold under ({w1_norm:.0%}/{w2_norm:.0%}/{w3_norm:.0%}) — shortlist is sensitive to this extreme weighting."
+            total_w = w_c + w_a + w_g
+            if total_w == 0:
+                w1_n, w2_n, w3_n = 0.40, 0.35, 0.25
+            else:
+                w1_n, w2_n, w3_n = w_c / total_w, w_a / total_w, w_g / total_w
 
-    st.info(live_stability_note)
-    st.dataframe(
-        sim_df.head(10)[
-            ["simulated_rank", "spatial_unit_id", "zone_name", "simulated_score", "opportunity_score", "rank_delta"]
-        ].rename(
-            columns={
-                "simulated_rank": "Simulated Rank",
-                "spatial_unit_id": "Ward ID",
-                "zone_name": "Ward Name",
-                "simulated_score": "Simulated Score",
-                "opportunity_score": "Baseline Score",
-                "rank_delta": "Rank Shift",
-            }
-        ),
-        width="stretch",
-        hide_index=True,
-    )
+            sim_df = opp_df.copy()
+            sim_df["sim_score"] = (
+                w1_n * sim_df["commercial_score"]
+                + w2_n * sim_df["accessibility_score"]
+                + w3_n * sim_df["supply_gap_score"]
+            ).round(1)
+            sim_df = sim_df.sort_values(
+                ["sim_score", "spatial_unit_id"], ascending=[False, True]
+            ).reset_index(drop=True)
+            sim_df["sim_rank"] = sim_df.index + 1
+            sim_df["shift"] = sim_df["rank"] - sim_df["sim_rank"]
+
+            overlap_n = len(
+                set(opp_df.loc[opp_df["rank"] <= 5, "spatial_unit_id"])
+                & set(sim_df.head(5)["spatial_unit_id"])
+            )
+            max_shift = int(sim_df.head(10)["shift"].abs().max())
+
+            if overlap_n == 5:
+                live_msg = f"All 5 original Top-5 wards stay in Top 5 under ({w1_n:.0%}/{w2_n:.0%}/{w3_n:.0%})."
+            elif overlap_n >= 3:
+                live_msg = f"{overlap_n} of 5 original Top-5 wards hold under ({w1_n:.0%}/{w2_n:.0%}/{w3_n:.0%}); Top-10 ranks shift by up to {max_shift} places."
+            else:
+                live_msg = f"Only {overlap_n} of 5 original Top-5 wards hold under ({w1_n:.0%}/{w2_n:.0%}/{w3_n:.0%}) — shortlist shifts strongly with these weights."
+
+            st.info(live_msg)
+            st.dataframe(
+                sim_df.head(8)[["sim_rank", "spatial_unit_id", "zone_name", "sim_score", "shift"]].rename(
+                    columns={
+                        "sim_rank": "New Rank",
+                        "spatial_unit_id": "ID",
+                        "zone_name": "Ward",
+                        "sim_score": "Score",
+                        "shift": "Shift",
+                    }
+                ),
+                width="stretch",
+                hide_index=True,
+            )
+
+    with test_right:
+        table_df = opp_df.copy()
+        if search_filter.strip():
+            table_df = table_df[
+                table_df["zone_name"].str.contains(search_filter, case=False, na=False)
+                | table_df["spatial_unit_id"].str.contains(search_filter, case=False, na=False)
+            ]
+        with st.container(border=True):
+            st.markdown(
+                f"""
+                <div class="card-kicker">Full Ward Ranking</div>
+                <div class="card-heading" style="font-size:17px;">Showing {len(table_df)} of {ward_count} Pune wards</div>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.dataframe(
+                table_df[
+                    [
+                        "rank",
+                        "spatial_unit_id",
+                        "zone_name",
+                        "area_sqkm",
+                        "opportunity_score",
+                        "catchment_fast_kw",
+                        "osm_car_station_count",
+                    ]
+                ].rename(
+                    columns={
+                        "rank": "Rank",
+                        "spatial_unit_id": "ID",
+                        "zone_name": "Ward Name",
+                        "area_sqkm": "Area (sq km)",
+                        "opportunity_score": "Score",
+                        "catchment_fast_kw": "3km Fast kW",
+                        "osm_car_station_count": "OSM Car Stns",
+                    }
+                ),
+                width="stretch",
+                height=360,
+                hide_index=True,
+            )
 
 # ============================================================
-# VIEW 3: METHOD & LIMITS
+# VIEW 3: HOW I BUILT IT & LIMITS
 # ============================================================
 with tab_method:
-    st.markdown("#### Screening Method, Data Sources & Honest Limits")
+    m1, m2, m3 = st.columns(3, gap="medium")
 
-    m_col1, m_col2 = st.columns(2)
-    with m_col1:
+    with m1:
         st.markdown(
             f"""
-            <div class="panel-card">
-                <strong>What GridIQ Does (and Does Not Do)</strong><br/><br/>
-                &bull; <strong>Screening Only:</strong> Identifies which of Pune's {ward_count} electoral wards warrant on-site field engineering first. It does <strong>not</strong> forecast EV demand, charger utilisation, power cost, or ROI.<br/>
-                &bull; <strong>Unit of Analysis:</strong> 2022 PMC electoral wards ({ward_count} units, {total_area_sqkm:.1f} sq km total), cross-checked against {len(hex_df)} equal-area (~1.20 sq km) hexagons clipped to Pune.<br/>
-                &bull; <strong>Three Density-Normalised Drivers:</strong><br/>
-                  1. <em>Commercial Activity (40%):</em> Weighted density of offices (0.30), malls (0.30), hotels (0.20), and restaurants/cafes/fast food (0.20) per sq km.<br/>
-                  2. <em>Road Accessibility (35%):</em> Weighted length of intersected OSM major roads (`motorway`..`tertiary`) per sq km in EPSG:32643.<br/>
-                  3. <em>Competitive Supply Gap (25%):</em> Inverse 3 km linear distance-decay kW supply over verified &ge;50 kW stations (including PCMC border chargers).
+            <div class="bento-card">
+                <div class="card-kicker">Step 01 · Simple Scoring Formula</div>
+                <div class="card-heading" style="font-size:17px;">Three fair questions per sq km</div>
+                <div class="card-body" style="font-size:13.5px;">
+                    Every ward in Pune ({ward_count} wards from the 2022 PMC boundary) is scored from 0 to 100:<br/><br/>
+                    <strong>1. Busy Places (40%)</strong> — offices, malls, hotels, restaurants, cafes &amp; fast food per sq km.<br/><br/>
+                    <strong>2. Road Access (35%)</strong> — actual km of major roads inside the ward per sq km.<br/><br/>
+                    <strong>3. Missing Fast Chargers (25%)</strong> — inverse of verified 50 kW+ fast chargers within 3 km (including PCMC border chargers).
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    with m_col2:
+    with m2:
         st.markdown(
             f"""
-            <div class="panel-card">
-                <strong>Known Limitations &amp; Risks</strong><br/><br/>
-                &bull; <strong>No Real Demand Telemetry:</strong> Ward-level EV registrations or traffic flow counts are unavailable (MH12 RTO totals are city-wide only), so commercial POIs act as a dwell/footfall proxy.<br/>
-                &bull; <strong>Unverified OSM Power Ratings:</strong> Most OSM <code>amenity=charging_station</code> points lack kW tags. Strict primary scoring uses verified &ge;50 kW stations; sensitivity testing adds a 22 kW proxy for all non-scooter car stations.<br/>
-                &bull; <strong>Euclidean Catchment vs Drive Time:</strong> 3 km decay uses straight-line distance from ward centroids in EPSG:32643 rather than routed road travel times.<br/>
-                &bull; <strong>Boundary &amp; Correlation Caveats:</strong> 2022 gazette boundaries cover merged villages (unlike 2017); density reduces POI-vs-road correlation to r={comm_acc_r:.2f} (from 0.86), tested via OLS residualisation (`decorr_rank`).
+            <div class="bento-card">
+                <div class="card-kicker">Step 02 · How I Checked My Work</div>
+                <div class="card-heading" style="font-size:17px;">Tested without relying on ward borders</div>
+                <div class="card-body" style="font-size:13.5px;">
+                    • <strong>Tested {mc_runs:,} random weight combos &amp; {n_wide} wide grids:</strong> Top-2 wards stayed in the Top 10 in 100% of runs.<br/><br/>
+                    • <strong>Re-ran on {len(hex_df)} equal-size hexagons (~1.2 sq km each):</strong> All Top-5 wards contain Top-10 hex hotspots ({top5_hex_hits}/10 total).<br/><br/>
+                    • <strong>Checked correlation (r = {comm_acc_r:.2f}):</strong> Re-scoring with uncorrelated road residuals still kept 4 of the Top 5.
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown("##### Data Sources, Dates & Licenses")
-    sources_df = pd.DataFrame(
-        [
-            {
-                "Dataset": "PMC Electoral Wards (2022)",
-                "Source": "DataMeet Municipal Spatial Data / PMC Gazette",
-                "Coverage in Repo": f"{ward_count} wards ({total_area_sqkm:.1f} sq km)",
-                "License / Attribution": "CC BY-SA 2.5 India",
-            },
-            {
-                "Dataset": "Commercial POIs",
-                "Source": "OpenStreetMap (Overpass API)",
-                "Coverage in Repo": f"{len(pois_df):,} unique POIs ({int(opp_df['office_count'].sum() + opp_df['mall_count'].sum() + opp_df['hotel_count'].sum() + opp_df['food_bev_count'].sum()):,} inside Pune)",
-                "License / Attribution": "OpenStreetMap contributors (ODbL)",
-            },
-            {
-                "Dataset": "Major Road Network",
-                "Source": "OpenStreetMap (Overpass API)",
-                "Coverage in Repo": f"{opp_df['road_length_km'].sum():.1f} km clipped inside Pune",
-                "License / Attribution": "OpenStreetMap contributors (ODbL)",
-            },
-            {
-                "Dataset": "Charging Infrastructure",
-                "Source": "Open Charge Map (18 DC) + OSM amenity=charging_station (37)",
-                "Coverage in Repo": f"{len(chargers_df)} deduplicated car stations ({int(chargers_df['is_fast_charger'].sum())} verified >=50 kW incl. 1 PCMC border)",
-                "License / Attribution": "OCM (CC BY-SA 4.0) & OSM (ODbL)",
-            },
-            {
-                "Dataset": "Disclosed Excluded Data",
-                "Source": "OSM parking_raw.json & Vahan MH12 RTO total",
-                "Coverage in Repo": "61 parking pts in 17/58 wards (sparse); 4,512 Pune EVs (city-wide only)",
-                "License / Attribution": "Documented, excluded from scoring model",
-            },
-        ]
-    )
-    st.dataframe(sources_df, width="stretch", hide_index=True)
+    with m3:
+        st.markdown(
+            """
+            <div class="bento-soft">
+                <div class="card-kicker">Step 03 · Honest Limits</div>
+                <div class="card-heading" style="font-size:17px;">What this model cannot tell you</div>
+                <div class="card-body" style="font-size:13.5px;">
+                    • <strong>Not a demand or profit forecast:</strong> Tells teams where to visit first, not how much revenue a charger will earn.<br/><br/>
+                    • <strong>No ward-level EV counts:</strong> RTO totals (4,512 Pune EVs) only cover the whole city, so busy shops act as a footfall stand-in.<br/><br/>
+                    • <strong>Unrated OSM chargers:</strong> Only 4 stations have verified 50 kW+ labels; most OSM pins miss power ratings.<br/><br/>
+                    • <strong>Straight-line 3 km:</strong> Real Pune traffic and one-ways can stretch 3 km driving distance.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-st.markdown("---")
+    st.markdown('<div class="section-gap"></div>', unsafe_allow_html=True)
+
+    with st.container(border=True):
+        st.markdown(
+            """
+            <div class="card-kicker">Open Data &amp; Reproducibility</div>
+            <div class="card-heading" style="font-size:17px;">Sources, licenses &amp; excluded datasets</div>
+            """,
+            unsafe_allow_html=True,
+        )
+        sources_df = pd.DataFrame(
+            [
+                {
+                    "Dataset": "Pune Electoral Wards (2022)",
+                    "Where it came from": "DataMeet / PMC Official Gazette",
+                    "What's used": f"{ward_count} wards ({total_area_sqkm:.1f} sq km)",
+                    "License": "CC BY-SA 2.5 India",
+                },
+                {
+                    "Dataset": "Commercial Places & Major Roads",
+                    "Where it came from": "OpenStreetMap (Overpass API)",
+                    "What's used": f"{len(pois_df):,} POIs ({pois_in_pune:,} inside Pune) & {road_km_total:,.1f} km clipped roads",
+                    "License": "© OpenStreetMap contributors (ODbL)",
+                },
+                {
+                    "Dataset": "EV Charging Stations",
+                    "Where it came from": "Open Charge Map + OpenStreetMap",
+                    "What's used": f"{len(chargers_df)} deduplicated car stations ({fast_pool_count} verified >=50 kW incl. PCMC border)",
+                    "License": "CC BY-SA 4.0 / ODbL",
+                },
+                {
+                    "Dataset": "Excluded Data (Disclosed)",
+                    "Where it came from": "OSM Parking & Vahan RTO Totals",
+                    "What's used": "61 parking pins in 17/58 wards (too sparse) & 4,512 Pune EVs (city-wide only)",
+                    "License": "Excluded from score calculation",
+                },
+            ]
+        )
+        st.dataframe(sources_df, width="stretch", hide_index=True)
+
 st.markdown(
     f"""
-    <div style="text-align: center; color: #64748B; font-size: 12px;">
-        ⚡ <strong>GridIQ</strong> &bull; Pune Municipal Area ({ward_count} Electoral Wards, 2022) &bull;
-        Built by <strong>Ujwal Hake</strong> &bull; Reproduced via <code>python3 run_pipeline.py</code>
+    <div class="site-footer">
+        <span><strong>GridIQ</strong> · Pune EV Charging Screening Study ({ward_count} Electoral Wards, 2022)</span>
+        <span>Built by <strong>Ujwal Hake</strong> · Reproduced with <code>python3 run_pipeline.py</code></span>
     </div>
     """,
     unsafe_allow_html=True,

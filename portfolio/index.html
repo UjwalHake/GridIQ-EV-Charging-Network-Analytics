@@ -431,40 +431,40 @@
                     <!-- Question 1 -->
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="flex items-center gap-2 mb-1.5">
-                            <span class="text-sm font-extrabold text-blue-600">1️⃣ What did you build?</span>
+                            <span class="text-sm font-extrabold text-blue-600">1. What did I build?</span>
                         </div>
                         <p class="text-xs text-brand-muted leading-relaxed">
-                            A reproducible geospatial screening pipeline and 3-view Streamlit tool evaluating <strong>58 Pune electoral wards (506.9 sq km, 2022 PMC boundaries)</strong> across 1,790 in-Pune commercial POIs, 1,042 km of clipped major roads, and 40 pooled OCM+OSM car chargers—using PCMC stations strictly for 3 km border-context competition.
+                            A reproducible spatial screening pipeline and Bento-grid web app evaluating all <strong>58 Pune electoral wards (507 sq km, 2022 map)</strong> across 1,790 busy commercial places, 1,042 km of major roads, and 40 mapped car chargers—counting PCMC stations purely as 3 km border competition.
                         </p>
                     </div>
 
                     <!-- Question 2 -->
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="flex items-center gap-2 mb-1.5">
-                            <span class="text-sm font-extrabold text-amber-600">2️⃣ Where are the opportunities?</span>
+                            <span class="text-sm font-extrabold text-amber-600">2. What mistake did I catch?</span>
                         </div>
                         <p class="text-xs text-brand-muted leading-relaxed">
-                            Compact central Pune corridors with dense office, retail, food/beverage, and arterial road density that show <strong>0 verified ≥50 kW stations within 3 km</strong>: <strong>Fergusson College–Erandwane (#1, 89.9)</strong>, <strong>Shaniwar Peth–Navi Peth (#2, 84.4)</strong>, <strong>Pune Station (#3, 73.0)</strong>, <strong>Rasta Peth (#4, 70.0)</strong>, and <strong>Shivajinagar (#5, 67.5)</strong>. Meanwhile, Aundh-Balewadi drops from #1 to #18 once Baner/PCMC spillover and OSM stations are included.
+                            Simple counts made large suburbs like <strong>Aundh–Balewadi</strong> look #1 only because they cover more land. Measuring every ward <strong>per sq km</strong> and adding 3 km fast-charger spillover dropped Aundh to #18 and revealed five compact, unserved central wards: <strong>Fergusson College–Erandwane (#1), Shaniwar Peth (#2), Pune Station (#3), Rasta Peth (#4), and Shivajinagar (#5)</strong>.
                         </p>
                     </div>
 
                     <!-- Question 3 -->
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="flex items-center gap-2 mb-1.5">
-                            <span class="text-sm font-extrabold text-emerald-600">3️⃣ What does the analysis deliver?</span>
+                            <span class="text-sm font-extrabold text-emerald-600">3. What does the tool deliver?</span>
                         </div>
                         <p class="text-xs text-brand-muted leading-relaxed">
-                            A ranked <strong>Top-5 site-investigation shortlist</strong> plus an interactive <strong>Area Report Card</strong> for any Pune ward—giving operators, property owners, fleets, and municipal planners computed drivers, existing supply, and explicit on-site checks (grid headroom, parking leases, and unverified OSM station kW ratings) without predicting revenue or ROI.
+                            A plain-English <strong>Top-5 investigation shortlist</strong> plus a <strong>Ward Report Card</strong> for any of the 58 wards—showing why it ranked there, nearby supply, and what a team must verify in person (parking lease, grid transformer space, and unrated OSM chargers) without pretending to predict profit.
                         </p>
                     </div>
 
                     <!-- Question 4 -->
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="flex items-center gap-2 mb-1.5">
-                            <span class="text-sm font-extrabold text-indigo-600">4️⃣ Can we trust the recommendation?</span>
+                            <span class="text-sm font-extrabold text-indigo-600">4. How did I stress-test it?</span>
                         </div>
                         <p class="text-xs text-brand-muted leading-relaxed">
-                            Tested across <strong>36 wide weight combinations (10%–80%)</strong>, <strong>1,000 Dirichlet Monte Carlo runs</strong>, percentile-rank scaling, OLS-decorrelated road scores, and <strong>423 equal-area (~1.20 sq km) hexagons</strong>. Top-2 wards appear in <strong>100% of Monte Carlo Top-10 runs</strong>, and all 5 shortlisted wards contain Top-10 hexagon hotspots—with size bias eliminated (r = -0.51 vs. area).
+                            Tested across <strong>1,000 random weight combinations</strong>, 36 wide scenarios, and <strong>423 equal-size hexagons</strong> (~1.2 sq km each) without ward boundaries. The top 2 wards stayed in the Top 10 across 100% of random weight tests, big suburbs no longer win unfairly (r = -0.51 vs. area), and all 5 shortlisted wards contain Top-10 hex hotspots.
                         </p>
                     </div>
 

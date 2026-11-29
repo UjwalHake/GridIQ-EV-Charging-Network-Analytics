@@ -56,18 +56,14 @@ def test_dashboard_renders_without_errors() -> None:
     assert not at.exception
     assert len(at.error) == 0
     assert len(at.tabs) == 3
-    metric_map = {m.label: m.value for m in at.metric}
-    assert metric_map.get("Pune Wards in View") == "58 / 58"
-    assert metric_map.get("Spatial Units Scored") == "58 Wards"
-    assert metric_map.get("Monte Carlo / Grid") == "1,000 / 36"
-    assert "All 5 baseline Top-5 wards stay in Top 5" in at.info[0].value
+    assert "All 5 original Top-5 wards stay in Top 5" in at.info[0].value
 
     # Verify changing weights dynamically recomputes the live stability message
-    road_btn = next(b for b in at.button if "Road Access Focus" in b.label)
+    road_btn = next(b for b in at.button if "Road Access" in b.label)
     road_btn.click().run()
     assert not at.exception
     assert "25%/55%/20%" in at.info[0].value
-    assert "4 of 5 baseline Top-5 wards hold" in at.info[0].value
+    assert "4 of 5 original Top-5 wards hold" in at.info[0].value
 
 
 def test_docs_and_portfolio_separated_and_free_of_stale_claims() -> None:
